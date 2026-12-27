@@ -45,20 +45,14 @@
     filter: blur(14px);
     animation: logoPulse 4.5s ease-in-out infinite;
   }
-  @keyframes logoPulse {
-    0%, 100% { opacity: 0.65; transform: scale(1); }
-    50% { opacity: 1; transform: scale(1.08); }
-  }
+  @keyframes logoPulse { 0%, 100% { opacity: 0.65; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
   .logo-svg {
     width: 100%; height: 100%; position: relative; z-index: 1;
     animation: logoSpin 32s linear infinite;
     filter: drop-shadow(0 0 10px rgba(140, 120, 255, 0.35));
   }
   @keyframes logoSpin { to { transform: rotate(360deg); } }
-  .logo-counter {
-    position: absolute; inset: 0; z-index: 2; pointer-events: none;
-    display: flex; align-items: center; justify-content: center;
-  }
+  .logo-counter { position: absolute; inset: 0; z-index: 2; pointer-events: none; display: flex; align-items: center; justify-content: center; }
   .logo-counter svg { width: 46%; height: 46%; animation: logoSpinRev 18s linear infinite; }
   @keyframes logoSpinRev { to { transform: rotate(-360deg); } }
   h1 {
@@ -73,10 +67,7 @@
     animation: titleShimmer 8s ease-in-out infinite;
     line-height: 1.05;
   }
-  @keyframes titleShimmer {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-  }
+  @keyframes titleShimmer { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
   .subtitle {
     display: inline-flex; align-items: center; gap: 14px;
     color: #94a3b8; font-size: 12.5px;
@@ -90,15 +81,11 @@
   }
   .subtitle .star-sep { display: inline-flex; align-items: center; justify-content: center; width: 10px; height: 10px; }
   .subtitle .star-sep svg { width: 100%; height: 100%; }
-  .toolbar {
-    display: flex; gap: 10px; margin-bottom: 30px; align-items: stretch;
-  }
+  .toolbar { display: flex; gap: 10px; margin-bottom: 30px; align-items: stretch; }
   .search-wrap { position: relative; flex: 1; }
   .search-box {
     position: relative; border-radius: 16px;
-    background: rgba(8, 12, 20, 0.65);
-    backdrop-filter: blur(20px) saturate(150%);
-    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    background: rgba(8, 12, 20, 0.85);
     border: 1px solid rgba(100, 130, 200, 0.18);
     transition: border-color 0.35s, box-shadow 0.35s, background 0.35s;
     overflow: hidden;
@@ -113,7 +100,7 @@
   .search-box:focus-within {
     border-color: rgba(120, 160, 255, 0.5);
     box-shadow: 0 0 0 4px rgba(88, 140, 255, 0.08), 0 12px 40px rgba(30, 80, 180, 0.22);
-    background: rgba(10, 15, 25, 0.85);
+    background: rgba(10, 15, 25, 0.95);
   }
   .search-box:focus-within::before { opacity: 1; }
   .search-box input {
@@ -121,7 +108,6 @@
     padding: 17px 20px 17px 56px;
     color: #e8edf5; font-size: 15px;
     font-family: 'Manrope', sans-serif; font-weight: 500;
-    letter-spacing: 0.02em;
   }
   .search-box input::placeholder { color: #64748b; font-weight: 500; }
   .search-box input:focus { outline: none; }
@@ -142,45 +128,28 @@
   .search-wrap:focus-within .search-underline { transform: scaleX(1); opacity: 1; }
 
   .refresh-btn {
-    flex-shrink: 0;
-    width: 54px; height: 54px;
-    border-radius: 16px;
-    background: rgba(8, 12, 20, 0.65);
-    backdrop-filter: blur(20px) saturate(150%);
-    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    flex-shrink: 0; width: 54px; height: 54px; border-radius: 16px;
+    background: rgba(8, 12, 20, 0.85);
     border: 1px solid rgba(100, 130, 200, 0.18);
-    color: #94a3b8;
-    cursor: pointer;
+    color: #94a3b8; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
-    transition: all 0.25s;
-    position: relative;
-    overflow: hidden;
+    transition: all 0.25s; position: relative; overflow: hidden;
   }
-  .refresh-btn:hover {
-    border-color: rgba(120, 160, 255, 0.5);
-    color: #a5b4fc;
-    background: rgba(12, 18, 30, 0.85);
-  }
+  .refresh-btn:hover { border-color: rgba(120, 160, 255, 0.5); color: #a5b4fc; background: rgba(12, 18, 30, 0.95); }
   .refresh-btn:active { transform: scale(0.95); }
-  .refresh-btn svg {
-    width: 22px; height: 22px;
-    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-  }
+  .refresh-btn svg { width: 22px; height: 22px; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
   .refresh-btn.spinning svg { transform: rotate(360deg); }
   .refresh-btn .auto-dot {
     position: absolute; top: 8px; right: 8px;
     width: 6px; height: 6px; border-radius: 50%;
-    background: #4ade80;
-    box-shadow: 0 0 8px #4ade80;
-    opacity: 0.85;
+    background: #4ade80; box-shadow: 0 0 8px #4ade80; opacity: 0.85;
   }
 
   .project-list { list-style: none; }
   .project-item {
     position: relative;
-    background: linear-gradient(160deg, rgba(14, 18, 28, 0.85), rgba(6, 9, 15, 0.78));
-    backdrop-filter: blur(24px) saturate(160%);
-    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    /* backdrop-filter KALDIRILDI - performans için */
+    background: linear-gradient(160deg, rgba(14, 18, 28, 0.92), rgba(6, 9, 15, 0.88));
     border: 1px solid rgba(80, 110, 180, 0.15);
     border-radius: 18px;
     padding: 20px 24px;
@@ -189,6 +158,9 @@
     transition: border-color 0.3s, transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
                 box-shadow 0.35s, background 0.35s;
     overflow: hidden;
+    /* Uzun listelerde off-screen kartları atla */
+    content-visibility: auto;
+    contain-intrinsic-size: 0 108px;
   }
   .project-item::before {
     content: ''; position: absolute; top: 0; left: 24px; right: 24px; height: 1px;
@@ -200,7 +172,7 @@
     transform: translateY(-3px);
     box-shadow: 0 16px 48px rgba(30, 60, 160, 0.28),
                 0 0 0 1px rgba(120, 160, 255, 0.12);
-    background: linear-gradient(160deg, rgba(18, 24, 38, 0.92), rgba(8, 12, 20, 0.85));
+    background: linear-gradient(160deg, rgba(18, 24, 38, 0.96), rgba(8, 12, 20, 0.92));
   }
   .project-item:hover::before { opacity: 1; }
   .project-item .sweep {
@@ -220,7 +192,7 @@
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 6px 20px rgba(0, 0, 0, 0.45);
     position: relative;
   }
-  .project-icon svg { width: 36px; height: 36px; position: relative; z-index: 1; }
+  .project-icon svg { width: 36px; height: 36px; position: relative; z-index: 1; display: block; }
   .project-info { flex: 1; min-width: 0; }
   .project-name {
     font-family: 'Space Grotesk', sans-serif;
@@ -235,12 +207,11 @@
     font-weight: 500;
   }
   .project-meta span { display: inline-flex; align-items: center; gap: 6px; }
-  .project-meta svg { width: 13px; height: 13px; opacity: 0.65; flex-shrink: 0; }
+  .project-meta svg { width: 13px; height: 13px; opacity: 0.65; flex-shrink: 0; display: block; }
 
   .project-actions { flex-shrink: 0; }
   .btn-download {
     border: none; border-radius: 14px;
-    padding: 0;
     height: 46px;
     font-family: 'Space Grotesk', sans-serif;
     font-size: 13.5px; font-weight: 600;
@@ -253,8 +224,7 @@
     background: linear-gradient(135deg, #312e81 0%, #4c1d95 45%, #6b21a8 100%);
     color: #fff;
     box-shadow: 0 6px 20px rgba(80, 70, 230, 0.35),
-                inset 0 1px 0 rgba(255, 255, 255, 0.22),
-                inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+                inset 0 1px 0 rgba(255, 255, 255, 0.22);
   }
   .btn-download::before {
     content: ''; position: absolute; inset: 0;
@@ -269,20 +239,11 @@
   }
   .btn-download:active { transform: scale(0.97); }
   .btn-download > * { position: relative; z-index: 1; }
-  .btn-download:disabled {
-    background: #1c2128; color: #64748b;
-    box-shadow: none; cursor: not-allowed;
-    transform: none;
-  }
+  .btn-download:disabled { background: #1c2128; color: #64748b; box-shadow: none; cursor: not-allowed; transform: none; }
   .btn-download:disabled::before { display: none; }
-  .btn-download .capsule {
-    width: 26px; height: 26px;
-    flex-shrink: 0;
-    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  }
+  .btn-download .capsule { width: 26px; height: 26px; flex-shrink: 0; transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
   .btn-download:hover .capsule { transform: translateY(2px); }
   .btn-download:disabled .capsule { opacity: 0.5; }
-  .btn-download .label { transition: opacity 0.2s; }
 
   .empty, .loading { text-align: center; padding: 90px 20px; color: #94a3b8; }
   .empty .icon { width: 68px; height: 68px; margin: 0 auto 20px; opacity: 0.75; }
@@ -303,11 +264,7 @@
     font-size: 13px; font-weight: 600; cursor: pointer;
     transition: all 0.25s;
   }
-  .btn-ghost:hover {
-    background: rgba(30, 40, 58, 0.9);
-    border-color: rgba(120, 160, 255, 0.55);
-    color: #fff;
-  }
+  .btn-ghost:hover { background: rgba(30, 40, 58, 0.9); border-color: rgba(120, 160, 255, 0.55); color: #fff; }
   .spinner { width: 42px; height: 42px; margin: 0 auto 18px; position: relative; }
   .spinner::before, .spinner::after {
     content: ''; position: absolute; inset: 0; border-radius: 50%;
@@ -324,8 +281,7 @@
   .toast {
     position: fixed; bottom: 30px; left: 50%;
     transform: translateX(-50%) translateY(16px);
-    background: rgba(20, 30, 45, 0.92);
-    backdrop-filter: blur(18px) saturate(160%);
+    background: rgba(20, 30, 45, 0.95);
     border: 1px solid rgba(100, 200, 120, 0.35);
     color: #e8edf5; padding: 13px 24px; border-radius: 12px;
     font-family: 'Space Grotesk', sans-serif;
@@ -357,6 +313,113 @@
 </style>
 </head>
 <body>
+
+<!-- ================================================================
+     SVG SPRITE — TÜM İKONLAR BİR KEZ TANIMLANIR
+     Kullanım: <svg class="icon"><use href="#ic-folder"/></svg>
+     ================================================================ -->
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-folder" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient>
+    <linearGradient id="g-code" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#818cf8"/></linearGradient>
+    <linearGradient id="g-image" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#10b981"/></linearGradient>
+    <linearGradient id="g-video" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f472b6"/><stop offset="100%" stop-color="#ec4899"/></linearGradient>
+    <linearGradient id="g-audio" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient>
+    <linearGradient id="g-archive" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#f97316"/></linearGradient>
+    <linearGradient id="g-pdf" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f87171"/><stop offset="100%" stop-color="#ef4444"/></linearGradient>
+    <linearGradient id="g-doc" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient>
+    <linearGradient id="g-text" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#64748b"/></linearGradient>
+    <linearGradient id="g-exe" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fb7185"/><stop offset="100%" stop-color="#e11d48"/></linearGradient>
+    <linearGradient id="g-apk" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#059669"/></linearGradient>
+    <linearGradient id="g-enc" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></linearGradient>
+    <linearGradient id="g-file" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#475569"/></linearGradient>
+    <linearGradient id="g-capsule" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#c4b5fd"/></linearGradient>
+  </defs>
+
+  <symbol id="ic-folder" viewBox="0 0 32 32" fill="none">
+    <path d="M4 9C4 7.89543 4.89543 7 6 7H12L14.5 9.5H26C27.1046 9.5 28 10.3954 28 11.5V23C28 24.1046 27.1046 25 26 25H6C4.89543 25 4 24.1046 4 23V9Z" stroke="url(#g-folder)" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M4 13H28" stroke="url(#g-folder)" stroke-width="1.2" opacity="0.6"/>
+    <path d="M9 17H23" stroke="url(#g-folder)" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+    <path d="M9 20.5H17" stroke="url(#g-folder)" stroke-width="1.2" stroke-linecap="round" opacity="0.4"/>
+  </symbol>
+  <symbol id="ic-code" viewBox="0 0 32 32" fill="none">
+    <path d="M10 6L4 16L10 26" stroke="url(#g-code)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M22 6L28 16L22 26" stroke="url(#g-code)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M19 5L13 27" stroke="url(#g-code)" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+  </symbol>
+  <symbol id="ic-image" viewBox="0 0 32 32" fill="none">
+    <rect x="4" y="6" width="24" height="20" rx="3" stroke="url(#g-image)" stroke-width="1.7"/>
+    <circle cx="11" cy="12.5" r="2.2" fill="url(#g-image)"/>
+    <path d="M4 23L11 17L15 20L20 14L28 21" stroke="url(#g-image)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </symbol>
+  <symbol id="ic-video" viewBox="0 0 32 32" fill="none">
+    <rect x="3" y="8" width="26" height="17" rx="3" stroke="url(#g-video)" stroke-width="1.7"/>
+    <path d="M3 12H29" stroke="url(#g-video)" stroke-width="1" opacity="0.5"/>
+    <path d="M14 15V20L19 17.5L14 15Z" fill="url(#g-video)"/>
+  </symbol>
+  <symbol id="ic-audio" viewBox="0 0 32 32" fill="none">
+    <circle cx="16" cy="16" r="11" stroke="url(#g-audio)" stroke-width="1.7"/>
+    <path d="M10 16V16M12.5 13V19M15 10V22M17.5 12V20M20 14V18M22.5 16V16" stroke="url(#g-audio)" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-archive" viewBox="0 0 32 32" fill="none">
+    <path d="M5 10C5 8.89543 5.89543 8 7 8H25C26.1046 8 27 8.89543 27 10V23C27 24.1046 26.1046 25 25 25H7C5.89543 25 5 24.1046 5 23V10Z" stroke="url(#g-archive)" stroke-width="1.7"/>
+    <path d="M5 13H27" stroke="url(#g-archive)" stroke-width="1.4"/>
+    <rect x="14" y="10.5" width="4" height="3.5" rx="0.5" stroke="url(#g-archive)" stroke-width="1.2" fill="none"/>
+  </symbol>
+  <symbol id="ic-pdf" viewBox="0 0 32 32" fill="none">
+    <path d="M8 4H19L25 10V27C25 27.5523 24.5523 28 24 28H8C7.44772 28 7 27.5523 7 27V5C7 4.44772 7.44772 4 8 4Z" stroke="url(#g-pdf)" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M19 4V10H25" stroke="url(#g-pdf)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M13 22C13 19 16 16 16 16C16 16 19 19 19 22C19 23 18 23.5 17 23.5C16.3 23.5 16 23 16 23C16 23 15.7 23.5 15 23.5C14 23.5 13 23 13 22Z" stroke="url(#g-pdf)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-doc" viewBox="0 0 32 32" fill="none">
+    <path d="M8 4H19L25 10V27C25 27.5523 24.5523 28 24 28H8C7.44772 28 7 27.5523 7 27V5C7 4.44772 7.44772 4 8 4Z" stroke="url(#g-doc)" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M19 4V10H25" stroke="url(#g-doc)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M11 15H21M11 18.5H21M11 22H17" stroke="url(#g-doc)" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
+  </symbol>
+  <symbol id="ic-text" viewBox="0 0 32 32" fill="none">
+    <path d="M8 4H19L25 10V27C25 27.5523 24.5523 28 24 28H8C7.44772 28 7 27.5523 7 27V5C7 4.44772 7.44772 4 8 4Z" stroke="url(#g-text)" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M19 4V10H25" stroke="url(#g-text)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M11 17C12 17 13 19 14 19C15 19 16 17 17 17C18 17 19 19 20 19C21 19 21 17 21 17" stroke="url(#g-text)" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="ic-exe" viewBox="0 0 32 32" fill="none">
+    <path d="M16 4L18 5.5L20.5 5L21.5 7.3L24 8L23.7 10.7L26 12.5L24.5 14.8L25 17.3L22.7 18.3L22 21L19.3 20.7L17.5 23L15.2 21.5L12.7 22L11.7 19.7L9 19L9.3 16.3L7 14.5L8.5 12.2L8 9.7L10.3 8.7L11 6L13.7 6.3L15.5 4Z" stroke="url(#g-exe)" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="16" cy="14" r="3.2" stroke="url(#g-exe)" stroke-width="1.5" fill="none"/>
+  </symbol>
+  <symbol id="ic-apk" viewBox="0 0 32 32" fill="none">
+    <rect x="9" y="4" width="14" height="24" rx="2.5" stroke="url(#g-apk)" stroke-width="1.7"/>
+    <rect x="11.5" y="8" width="9" height="13" rx="0.8" stroke="url(#g-apk)" stroke-width="1.2" opacity="0.6"/>
+    <circle cx="16" cy="24" r="1.3" fill="url(#g-apk)"/>
+  </symbol>
+  <symbol id="ic-enc" viewBox="0 0 32 32" fill="none">
+    <path d="M11 14V10C11 7.23858 13.2386 5 16 5C18.7614 5 21 7.23858 21 10V14" stroke="url(#g-enc)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    <rect x="7" y="14" width="18" height="13" rx="2.5" stroke="url(#g-enc)" stroke-width="1.7"/>
+    <circle cx="16" cy="20" r="2.2" stroke="url(#g-enc)" stroke-width="1.5" fill="none"/>
+    <path d="M16 22V25" stroke="url(#g-enc)" stroke-width="1.7" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-file" viewBox="0 0 32 32" fill="none">
+    <path d="M8 4H19L25 10V27C25 27.5523 24.5523 28 24 28H8C7.44772 28 7 27.5523 7 27V5C7 4.44772 7.44772 4 8 4Z" stroke="url(#g-file)" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M19 4V10H25" stroke="url(#g-file)" stroke-width="1.5" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-capsule" viewBox="0 0 28 28" fill="none">
+    <rect x="9.5" y="3" width="9" height="16" rx="4.5" stroke="url(#g-capsule)" stroke-width="1.4" fill="rgba(255,255,255,0.08)"/>
+    <path d="M14 7 L 14.7 9.8 L 17.5 10.5 L 14.7 11.2 L 14 14 L 13.3 11.2 L 10.5 10.5 L 13.3 9.8 Z" fill="url(#g-capsule)"/>
+    <path d="M14 19 L 14 22" stroke="url(#g-capsule)" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>
+    <circle cx="14" cy="24" r="1.1" fill="url(#g-capsule)"/>
+    <circle cx="14" cy="26" r="0.7" fill="url(#g-capsule)" opacity="0.55"/>
+  </symbol>
+  <symbol id="ic-meta-size" viewBox="0 0 32 32" fill="none">
+    <path d="M4 8H28V24H4Z" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M4 12H28" stroke="currentColor" stroke-width="1.4"/>
+  </symbol>
+  <symbol id="ic-meta-type" viewBox="0 0 32 32" fill="none">
+    <path d="M8 4H19L25 10V27C25 27.5523 24.5523 28 24 28H8C7.44772 28 7 27.5523 7 27V5C7 4.44772 7.44772 4 8 4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M19 4V10H25" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-meta-tag" viewBox="0 0 32 32" fill="none">
+    <path d="M4 16L14 6H26V18L16 28L4 16Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="20" cy="12" r="1.6" fill="currentColor"/>
+  </symbol>
+</svg>
 
 <canvas id="spaceCanvas"></canvas>
 <div class="atmo"></div>
@@ -394,8 +457,7 @@
         <circle cx="60" cy="60" r="40" stroke="url(#ringGrad2)" stroke-width="0.6" fill="none" opacity="0.5" stroke-dasharray="3 4"/>
         <ellipse cx="60" cy="60" rx="30" ry="11" stroke="url(#ringGrad)" stroke-width="0.8" fill="none" opacity="0.6" transform="rotate(-30 60 60)"/>
         <ellipse cx="60" cy="60" rx="30" ry="11" stroke="url(#ringGrad2)" stroke-width="0.8" fill="none" opacity="0.6" transform="rotate(60 60 60)"/>
-        <path d="M60 60 Q 65 55, 72 58 Q 78 62, 74 70 Q 68 78, 58 74 Q 48 68, 52 56 Q 58 44, 72 46 Q 86 52, 82 68"
-              stroke="url(#ringGrad)" stroke-width="0.9" fill="none" opacity="0.75" stroke-linecap="round"/>
+        <path d="M60 60 Q 65 55, 72 58 Q 78 62, 74 70 Q 68 78, 58 74 Q 48 68, 52 56 Q 58 44, 72 46 Q 86 52, 82 68" stroke="url(#ringGrad)" stroke-width="0.9" fill="none" opacity="0.75" stroke-linecap="round"/>
         <circle cx="60" cy="20" r="2.2" fill="#fbbf24"/>
         <circle cx="20" cy="60" r="1.8" fill="#f0abfc"/>
         <circle cx="100" cy="60" r="1.8" fill="#60a5fa"/>
@@ -434,7 +496,7 @@
             <circle cx="10.5" cy="10.5" r="1.2" fill="currentColor"/>
           </svg>
         </span>
-        <input type="text" id="searchInput" placeholder="Projelerde ara..." oninput="renderProjects()">
+        <input type="text" id="searchInput" placeholder="Projelerde ara..." oninput="onSearchInput()">
       </div>
       <div class="search-underline"></div>
     </div>
@@ -478,27 +540,38 @@
 const OWNER = 'Bdugrahandepo';
 const REPO = 'Bdugrahandepo.github.io';
 const BRANCH_FALLBACK = 'main';
-const AUTO_REFRESH_MS = 120000; // 2 dakika
+const AUTO_REFRESH_MS = 120000;
 
 let projects = [];
 let detectedBranch = null;
 let autoRefreshTimer = null;
 let isFirstLoad = true;
 let lastDataHash = '';
+let searchTimer = null;
 
-// ==================== Uzay Arka Planı (Optimize) ====================
+// ==================== İkon HTML Cache ====================
+const ICON_CACHE = {};
+function iconHtml(key) {
+  return ICON_CACHE[key] || (ICON_CACHE[key] =
+    `<svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><use href="#ic-${key}"/></svg>`);
+}
+const META_CACHE = {};
+function metaIcon(key) {
+  return META_CACHE[key] || (META_CACHE[key] =
+    `<svg viewBox="0 0 32 32" aria-hidden="true"><use href="#ic-meta-${key}"/></svg>`);
+}
+const CAPSULE_SVG = `<svg class="capsule" viewBox="0 0 28 28" aria-hidden="true"><use href="#ic-capsule"/></svg>`;
+
+// ==================== Uzay Arka Planı ====================
 (function initSpace() {
   const canvas = document.getElementById('spaceCanvas');
   const ctx = canvas.getContext('2d');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let W, H, DPR;
   let staticLayer = null;
-  let twinklers = [];
-  let galaxy = [];
-  let orbits = [];
-  let shooters = [];
+  let twinklers = [], galaxy = [], orbits = [], shooters = [];
   let comet = null;
-  let spriteCache = {};
+  const spriteCache = {};
   let frame = 0;
 
   function makeSprite(color) {
@@ -529,7 +602,6 @@ let lastDataHash = '';
   function build() {
     const area = (W * H) / (DPR * DPR);
 
-    // Statik yıldız katmanı — offscreen
     staticLayer = document.createElement('canvas');
     staticLayer.width = W;
     staticLayer.height = H;
@@ -538,22 +610,16 @@ let lastDataHash = '';
     const staticCount = Math.min(600, Math.floor(area / 2200));
     const colors = ['#ffffff', '#e0ecff', '#fff4d6', '#ffd9c8', '#a5c8ff'];
     for (let i = 0; i < staticCount; i++) {
-      const x = Math.random() * W;
-      const y = Math.random() * H;
+      const x = Math.random() * W, y = Math.random() * H;
       const size = (Math.random() * 1.3 + 0.3) * DPR;
       const color = colors[Math.floor(Math.random() * colors.length)];
-      const alpha = Math.random() * 0.55 + 0.15;
-      sctx.globalAlpha = alpha;
+      sctx.globalAlpha = Math.random() * 0.55 + 0.15;
       sctx.fillStyle = color;
-      sctx.beginPath();
-      sctx.arc(x, y, size, 0, Math.PI * 2);
-      sctx.fill();
+      sctx.beginPath(); sctx.arc(x, y, size, 0, Math.PI * 2); sctx.fill();
     }
-    // Parlak statik yıldızlar (glowlu)
     const glowCount = Math.min(50, Math.floor(area / 20000));
     for (let i = 0; i < glowCount; i++) {
-      const x = Math.random() * W;
-      const y = Math.random() * H;
+      const x = Math.random() * W, y = Math.random() * H;
       const color = colors[Math.floor(Math.random() * colors.length)];
       const sprite = makeSprite(color);
       const size = (Math.random() * 1.6 + 1.2) * DPR * 6;
@@ -562,13 +628,11 @@ let lastDataHash = '';
     }
     sctx.globalAlpha = 1;
 
-    // Parıldayan yıldızlar (az sayıda, sprite ile)
     twinklers = [];
     const twCount = reduceMotion ? 0 : Math.min(60, Math.floor(area / 15000));
     for (let i = 0; i < twCount; i++) {
       twinklers.push({
-        x: Math.random() * W,
-        y: Math.random() * H,
+        x: Math.random() * W, y: Math.random() * H,
         color: colors[Math.floor(Math.random() * colors.length)],
         scale: (Math.random() * 1.5 + 0.8) * DPR,
         alpha: Math.random() * 0.5 + 0.4,
@@ -577,27 +641,24 @@ let lastDataHash = '';
       });
     }
 
-    // Galaksi (az parçacık)
     galaxy = [];
     if (!reduceMotion) {
       const cx = W * 0.5, cy = H * 0.5;
       const maxR = Math.max(W, H) * 0.42;
       const arms = 3;
       const perArm = Math.min(60, Math.floor(area / 12000));
-      const galaxyColors = ['#fffbe6', '#ffe4b5', '#e0ecff', '#a5c8ff'];
+      const gColors = ['#fffbe6', '#ffe4b5', '#e0ecff', '#a5c8ff'];
       for (let a = 0; a < arms; a++) {
         for (let i = 0; i < perArm; i++) {
           const ratio = Math.pow(Math.random(), 0.55);
           const theta = ratio * Math.PI * 4;
           const r = (Math.exp(ratio * 2.4) - 1) / (Math.exp(2.4) - 1) * maxR;
           const baseAngle = theta + a * (Math.PI * 2 / arms);
-          const scatterR = (Math.random() - 0.5) * r * 0.15;
-          const scatterA = (Math.random() - 0.5) * 0.2;
           galaxy.push({
-            radius: Math.max(0, r + scatterR),
-            angle: baseAngle + scatterA,
+            radius: Math.max(0, r + (Math.random() - 0.5) * r * 0.15),
+            angle: baseAngle + (Math.random() - 0.5) * 0.2,
             size: (Math.random() * 0.8 + 0.5) * DPR * (1 - ratio * 0.4),
-            color: galaxyColors[Math.floor(ratio * galaxyColors.length)],
+            color: gColors[Math.floor(ratio * gColors.length)],
             alpha: (1 - ratio * 0.65) * (Math.random() * 0.4 + 0.35),
             speed: 0.00035 / (1 + ratio * 0.8),
             twPhase: Math.random() * Math.PI * 2,
@@ -605,8 +666,6 @@ let lastDataHash = '';
           });
         }
       }
-
-      // Yörüngeler (2 adet)
       orbits = [
         { rx: Math.min(W, H) * 0.38, ry: Math.min(W, H) * 0.12, rot: -0.3, speed: 0.00022, angle: 0, color: '#818cf8' },
         { rx: Math.min(W, H) * 0.38, ry: Math.min(W, H) * 0.12, rot: 1.2, speed: 0.00030, angle: 3.0, color: '#f0abfc' }
@@ -623,10 +682,8 @@ let lastDataHash = '';
     cg.addColorStop(1, 'rgba(0, 0, 0, 0)');
     ctx.fillStyle = cg;
     ctx.beginPath(); ctx.arc(cx, cy, coreR, 0, Math.PI * 2); ctx.fill();
-
     for (const p of galaxy) {
-      p.angle += p.speed;
-      p.twPhase += p.twSpeed;
+      p.angle += p.speed; p.twPhase += p.twSpeed;
       const tw = Math.sin(p.twPhase) * 0.25 + 0.75;
       const x = cx + Math.cos(p.angle) * p.radius;
       const y = cy + Math.sin(p.angle) * p.radius;
@@ -643,8 +700,7 @@ let lastDataHash = '';
     for (const o of orbits) {
       ctx.save();
       ctx.translate(cx, cy); ctx.rotate(o.rot);
-      ctx.strokeStyle = o.color;
-      ctx.globalAlpha = 0.10;
+      ctx.strokeStyle = o.color; ctx.globalAlpha = 0.10;
       ctx.lineWidth = 0.8 * DPR;
       ctx.beginPath(); ctx.ellipse(0, 0, o.rx, o.ry, 0, 0, Math.PI * 2); ctx.stroke();
       o.angle += o.speed;
@@ -697,9 +753,7 @@ let lastDataHash = '';
       g.addColorStop(0, `rgba(255, 255, 255, ${alpha})`);
       g.addColorStop(0.4, `rgba(180, 210, 255, ${alpha * 0.6})`);
       g.addColorStop(1, 'rgba(255, 255, 255, 0)');
-      ctx.strokeStyle = g;
-      ctx.lineWidth = 1.4 * DPR;
-      ctx.lineCap = 'round';
+      ctx.strokeStyle = g; ctx.lineWidth = 1.4 * DPR; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(tx, ty); ctx.stroke();
       ctx.beginPath(); ctx.arc(s.x, s.y, 1.6 * DPR, 0, Math.PI * 2);
       ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`; ctx.fill();
@@ -727,9 +781,7 @@ let lastDataHash = '';
     g.addColorStop(0, 'rgba(255, 230, 180, 0.8)');
     g.addColorStop(0.3, 'rgba(200, 180, 255, 0.4)');
     g.addColorStop(1, 'rgba(100, 120, 220, 0)');
-    ctx.strokeStyle = g;
-    ctx.lineWidth = 1.8 * DPR;
-    ctx.lineCap = 'round';
+    ctx.strokeStyle = g; ctx.lineWidth = 1.8 * DPR; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(comet.x, comet.y); ctx.lineTo(tx, ty); ctx.stroke();
     ctx.fillStyle = 'rgba(255, 250, 230, 0.95)';
     ctx.beginPath(); ctx.arc(comet.x, comet.y, 2 * DPR, 0, Math.PI * 2); ctx.fill();
@@ -738,12 +790,9 @@ let lastDataHash = '';
 
   function draw() {
     frame++;
-    // 30fps hedefi (frame skip)
     if (frame % 2 === 0 || reduceMotion) {
       ctx.clearRect(0, 0, W, H);
-      // Statik yıldızlar tek drawImage
       ctx.drawImage(staticLayer, 0, 0);
-      // Hareketli öğeler
       if (!reduceMotion) {
         drawGalaxy();
         drawOrbits();
@@ -790,25 +839,19 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible') {
-    startAutoRefresh();
-  } else {
-    stopAutoRefresh();
-  }
+  if (document.visibilityState === 'visible') startAutoRefresh();
+  else stopAutoRefresh();
 });
 
 function startAutoRefresh() {
   stopAutoRefresh();
   autoRefreshTimer = setInterval(() => {
-    if (document.visibilityState === 'visible') {
-      loadProjects(true);
-    }
+    if (document.visibilityState === 'visible') loadProjects(true);
   }, AUTO_REFRESH_MS);
 }
 function stopAutoRefresh() {
   if (autoRefreshTimer) { clearInterval(autoRefreshTimer); autoRefreshTimer = null; }
 }
-
 function manualRefresh() {
   const btn = document.getElementById('refreshBtn');
   btn.classList.add('spinning');
@@ -833,7 +876,6 @@ async function loadProjects(silent) {
   }
 
   try {
-    // Branch cache
     let branch = detectedBranch;
     if (!branch) {
       branch = await detectBranch();
@@ -851,7 +893,6 @@ async function loadProjects(silent) {
     const data = await res.json();
     const tree = data.tree || [];
 
-    // Hash karşılaştırması (silent modda değişiklik yoksa render etme)
     const hash = tree.map(i => i.path + ':' + (i.size || 0)).join('|');
     if (silent && hash === lastDataHash) {
       loadingEl.style.display = 'none';
@@ -859,7 +900,6 @@ async function loadProjects(silent) {
     }
     lastDataHash = hash;
 
-    // Grupla
     const projectMap = new Map();
     let totalFiles = 0;
     for (const item of tree) {
@@ -887,7 +927,6 @@ async function loadProjects(silent) {
       ...p, extensions: Array.from(p.extensions)
     }));
 
-    // Silent modda sadece değişiklik varsa render
     const newHash = newProjects.map(p => p.name + ':' + p.size + ':' + p.files.length).join('|');
     const changed = newHash !== projects.map(p => p.name + ':' + p.size + ':' + p.files.length).join('|');
     projects = newProjects;
@@ -902,10 +941,8 @@ async function loadProjects(silent) {
     } else {
       emptyEl.style.display = 'none';
       subtitleEl.textContent = `${projects.length} proje · ${totalFiles} dosya`;
-      renderProjects();
-      if (silent && changed && !isFirstLoad) {
-        showToast(`${projects.length} proje güncellendi`);
-      }
+      buildList();
+      if (silent && changed) showToast(`${projects.length} proje güncellendi`);
     }
   } catch (e) {
     if (!silent) {
@@ -919,50 +956,76 @@ async function loadProjects(silent) {
   }
 }
 
-// ==================== Render ====================
-function renderProjects() {
+// ==================== Liste Oluştur (bir kez) ====================
+function buildList() {
   const list = document.getElementById('projectList');
-  const empty = document.getElementById('emptyState');
-  const search = document.getElementById('searchInput').value.toLowerCase().trim();
-  const filtered = projects.filter(p => p.name.toLowerCase().includes(search));
+  const frag = document.createDocumentFragment();
 
-  if (filtered.length === 0) {
-    list.innerHTML = '';
-    empty.style.display = 'block';
-    document.getElementById('emptyText').textContent = search ? 'Eşleşen proje yok' : 'Henüz proje yok';
-    document.getElementById('retryBtn').hidden = true;
-    return;
-  }
-
-  empty.style.display = 'none';
-  list.innerHTML = filtered.map(p => {
+  for (const p of projects) {
     const isFolder = p.type === 'folder';
-    const iconSvg = isFolder ? ICONS.folder : (ICONS[getIconKey(p.extensions[0])] || ICONS.file);
+    const iconKey = isFolder ? 'folder' : (getIconKey(p.extensions[0]) || 'file');
     const sizeStr = formatSize(p.size);
-    const typeStr = isFolder ? `${p.files.length} dosya` : (p.extensions[0] ? p.extensions[0].toUpperCase() : 'Dosya');
+    const typeStr = isFolder
+      ? `${p.files.length} dosya`
+      : (p.extensions[0] ? p.extensions[0].toUpperCase() : 'Dosya');
     const extStr = p.extensions.slice(0, 3).join(' · ').toUpperCase();
 
-    return `
-      <li class="project-item">
-        <span class="sweep"></span>
-        <div class="project-icon">${iconSvg}</div>
-        <div class="project-info">
-          <div class="project-name" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</div>
-          <div class="project-meta">
-            <span>${ICONS.metaSize} ${sizeStr}</span>
-            <span>${ICONS.metaType} ${typeStr}</span>
-            ${extStr ? `<span>${ICONS.metaTag} ${extStr}</span>` : ''}
-          </div>
+    const li = document.createElement('li');
+    li.className = 'project-item';
+    li.dataset.name = p.name.toLowerCase();
+    li.innerHTML = `
+      <span class="sweep"></span>
+      <div class="project-icon">${iconHtml(iconKey)}</div>
+      <div class="project-info">
+        <div class="project-name" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</div>
+        <div class="project-meta">
+          <span>${metaIcon('size')} ${sizeStr}</span>
+          <span>${metaIcon('type')} ${typeStr}</span>
+          ${extStr ? `<span>${metaIcon('tag')} ${extStr}</span>` : ''}
         </div>
-        <div class="project-actions">
-          <button class="btn-download" onclick="downloadProject('${escapeHtml(p.name)}', this)">
-            ${ICONS.capsule}
-            <span class="label">İndir</span>
-          </button>
-        </div>
-      </li>
+      </div>
+      <div class="project-actions">
+        <button class="btn-download" onclick="downloadProject('${escapeHtml(p.name)}', this)">
+          ${CAPSULE_SVG}
+          <span class="label">İndir</span>
+        </button>
+      </div>
     `;
-  }).join('');
+    frag.appendChild(li);
+  }
+
+  list.innerHTML = '';
+  list.appendChild(frag);
+  filterProjects();
+}
+
+// ==================== Arama (debounce + toggle) ====================
+function onSearchInput() {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(filterProjects, 120);
+}
+
+function filterProjects() {
+  const search = document.getElementById('searchInput').value.toLowerCase().trim();
+  const items = document.querySelectorAll('.project-item');
+  const empty = document.getElementById('emptyState');
+  const emptyText = document.getElementById('emptyText');
+  const retryBtn = document.getElementById('retryBtn');
+  let visible = 0;
+
+  for (const item of items) {
+    const match = !search || item.dataset.name.includes(search);
+    item.style.display = match ? '' : 'none';
+    if (match) visible++;
+  }
+
+  if (visible === 0) {
+    empty.style.display = 'block';
+    emptyText.textContent = search ? 'Eşleşen proje yok' : 'Henüz proje yok';
+    retryBtn.hidden = true;
+  } else {
+    empty.style.display = 'none';
+  }
 }
 
 // ==================== İndirme ====================
@@ -1022,121 +1085,14 @@ async function downloadProject(name, btn) {
 function saveBlob(blob, filename) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
+  a.href = url; a.download = filename;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 
-// ==================== SVG İkonlar ====================
-const svgWrap = (inner, vb = '0 0 32 32') =>
-  `<svg viewBox="${vb}" fill="none" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
-
-const ICONS = {
-  folder: svgWrap(`
-    <defs><linearGradient id="folderG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs>
-    <path d="M4 9C4 7.89543 4.89543 7 6 7H12L14.5 9.5H26C27.1046 9.5 28 10.3954 28 11.5V23C28 24.1046 27.1046 25 26 25H6C4.89543 25 4 24.1046 4 23V9Z" stroke="url(#folderG)" stroke-width="1.7" stroke-linejoin="round"/>
-    <path d="M4 13H28" stroke="url(#folderG)" stroke-width="1.2" opacity="0.6"/>
-    <path d="M9 17H23" stroke="url(#folderG)" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
-    <path d="M9 20.5H17" stroke="url(#folderG)" stroke-width="1.2" stroke-linecap="round" opacity="0.4"/>
-  `),
-  code: svgWrap(`
-    <defs><linearGradient id="codeG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#818cf8"/></linearGradient></defs>
-    <path d="M10 6L4 16L10 26" stroke="url(#codeG)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M22 6L28 16L22 26" stroke="url(#codeG)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M19 5L13 27" stroke="url(#codeG)" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
-  `),
-  image: svgWrap(`
-    <defs><linearGradient id="imgG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs>
-    <rect x="4" y="6" width="24" height="20" rx="3" stroke="url(#imgG)" stroke-width="1.7"/>
-    <circle cx="11" cy="12.5" r="2.2" fill="url(#imgG)"/>
-    <path d="M4 23L11 17L15 20L20 14L28 21" stroke="url(#imgG)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-  `),
-  video: svgWrap(`
-    <defs><linearGradient id="vidG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f472b6"/><stop offset="100%" stop-color="#ec4899"/></linearGradient></defs>
-    <rect x="3" y="8" width="26" height="17" rx="3" stroke="url(#vidG)" stroke-width="1.7"/>
-    <path d="M3 12H29" stroke="url(#vidG)" stroke-width="1" opacity="0.5"/>
-    <path d="M14 15V20L19 17.5L14 15Z" fill="url(#vidG)"/>
-  `),
-  audio: svgWrap(`
-    <defs><linearGradient id="audG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient></defs>
-    <circle cx="16" cy="16" r="11" stroke="url(#audG)" stroke-width="1.7"/>
-    <path d="M10 16V16M12.5 13V19M15 10V22M17.5 12V20M20 14V18M22.5 16V16" stroke="url(#audG)" stroke-width="1.8" stroke-linecap="round"/>
-  `),
-  archive: svgWrap(`
-    <defs><linearGradient id="archG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#f97316"/></linearGradient></defs>
-    <path d="M5 10C5 8.89543 5.89543 8 7 8H25C26.1046 8 27 8.89543 27 10V23C27 24.1046 26.1046 25 25 25H7C5.89543 25 5 24.1046 5 23V10Z" stroke="url(#archG)" stroke-width="1.7"/>
-    <path d="M5 13H27" stroke="url(#archG)" stroke-width="1.4"/>
-    <rect x="14" y="10.5" width="4" height="3.5" rx="0.5" stroke="url(#archG)" stroke-width="1.2" fill="none"/>
-  `),
-  pdf: svgWrap(`
-    <defs><linearGradient id="pdfG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f87171"/><stop offset="100%" stop-color="#ef4444"/></linearGradient></defs>
-    <path d="M8 4H19L25 10V27C25 27.5523 24.5523 28 24 28H8C7.44772 28 7 27.5523 7 27V5C7 4.44772 7.44772 4 8 4Z" stroke="url(#pdfG)" stroke-width="1.7" stroke-linejoin="round"/>
-    <path d="M19 4V10H25" stroke="url(#pdfG)" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M13 22C13 19 16 16 16 16C16 16 19 19 19 22C19 23 18 23.5 17 23.5C16.3 23.5 16 23 16 23C16 23 15.7 23.5 15 23.5C14 23.5 13 23 13 22Z" stroke="url(#pdfG)" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
-  `),
-  doc: svgWrap(`
-    <defs><linearGradient id="docG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient></defs>
-    <path d="M8 4H19L25 10V27C25 27.5523 24.5523 28 24 28H8C7.44772 28 7 27.5523 7 27V5C7 4.44772 7.44772 4 8 4Z" stroke="url(#docG)" stroke-width="1.7" stroke-linejoin="round"/>
-    <path d="M19 4V10H25" stroke="url(#docG)" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M11 15H21M11 18.5H21M11 22H17" stroke="url(#docG)" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
-  `),
-  text: svgWrap(`
-    <defs><linearGradient id="txtG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#64748b"/></linearGradient></defs>
-    <path d="M8 4H19L25 10V27C25 27.5523 24.5523 28 24 28H8C7.44772 28 7 27.5523 7 27V5C7 4.44772 7.44772 4 8 4Z" stroke="url(#txtG)" stroke-width="1.7" stroke-linejoin="round"/>
-    <path d="M19 4V10H25" stroke="url(#txtG)" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M11 17C12 17 13 19 14 19C15 19 16 17 17 17C18 17 19 19 20 19C21 19 21 17 21 17" stroke="url(#txtG)" stroke-width="1.4" stroke-linecap="round" fill="none"/>
-  `),
-  exe: svgWrap(`
-    <defs><linearGradient id="exeG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fb7185"/><stop offset="100%" stop-color="#e11d48"/></linearGradient></defs>
-    <path d="M16 4L18 5.5L20.5 5L21.5 7.3L24 8L23.7 10.7L26 12.5L24.5 14.8L25 17.3L22.7 18.3L22 21L19.3 20.7L17.5 23L15.2 21.5L12.7 22L11.7 19.7L9 19L9.3 16.3L7 14.5L8.5 12.2L8 9.7L10.3 8.7L11 6L13.7 6.3L15.5 4Z" stroke="url(#exeG)" stroke-width="1.5" stroke-linejoin="round"/>
-    <circle cx="16" cy="14" r="3.2" stroke="url(#exeG)" stroke-width="1.5" fill="none"/>
-  `),
-  apk: svgWrap(`
-    <defs><linearGradient id="apkG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#059669"/></linearGradient></defs>
-    <rect x="9" y="4" width="14" height="24" rx="2.5" stroke="url(#apkG)" stroke-width="1.7"/>
-    <rect x="11.5" y="8" width="9" height="13" rx="0.8" stroke="url(#apkG)" stroke-width="1.2" opacity="0.6"/>
-    <circle cx="16" cy="24" r="1.3" fill="url(#apkG)"/>
-  `),
-  enc: svgWrap(`
-    <defs><linearGradient id="encG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs>
-    <path d="M11 14V10C11 7.23858 13.2386 5 16 5C18.7614 5 21 7.23858 21 10V14" stroke="url(#encG)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-    <rect x="7" y="14" width="18" height="13" rx="2.5" stroke="url(#encG)" stroke-width="1.7"/>
-    <circle cx="16" cy="20" r="2.2" stroke="url(#encG)" stroke-width="1.5" fill="none"/>
-    <path d="M16 22V25" stroke="url(#encG)" stroke-width="1.7" stroke-linecap="round"/>
-  `),
-  file: svgWrap(`
-    <defs><linearGradient id="flG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#475569"/></linearGradient></defs>
-    <path d="M8 4H19L25 10V27C25 27.5523 24.5523 28 24 28H8C7.44772 28 7 27.5523 7 27V5C7 4.44772 7.44772 4 8 4Z" stroke="url(#flG)" stroke-width="1.7" stroke-linejoin="round"/>
-    <path d="M19 4V10H25" stroke="url(#flG)" stroke-width="1.5" stroke-linejoin="round"/>
-  `),
-  // ★ ÖZGÜN İNDİRME KAPSÜLÜ — kapsül içinde yıldız, altında yıldız tozu
-  capsule: `
-    <svg class="capsule" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="capG" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#ffffff"/>
-          <stop offset="100%" stop-color="#c4b5fd"/>
-        </linearGradient>
-      </defs>
-      <!-- Kapsül gövdesi -->
-      <rect x="9.5" y="3" width="9" height="16" rx="4.5" stroke="url(#capG)" stroke-width="1.4" fill="rgba(255,255,255,0.08)"/>
-      <!-- İçindeki 4 köşeli yıldız -->
-      <path d="M14 7 L 14.7 9.8 L 17.5 10.5 L 14.7 11.2 L 14 14 L 13.3 11.2 L 10.5 10.5 L 13.3 9.8 Z" fill="url(#capG)"/>
-      <!-- Kapsül altı ışık izi -->
-      <path d="M14 19 L 14 22" stroke="url(#capG)" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>
-      <!-- Yıldız tozu -->
-      <circle cx="14" cy="24" r="1.1" fill="url(#capG)"/>
-      <circle cx="14" cy="26" r="0.7" fill="url(#capG)" opacity="0.55"/>
-    </svg>
-  `,
-  metaSize: svgWrap(`<path d="M4 8H28V24H4Z" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M4 12H28" stroke="currentColor" stroke-width="1.4"/><path d="M8 8V12M16 8V12M24 8V12" stroke="currentColor" stroke-width="1.2" opacity="0.5"/>`),
-  metaType: svgWrap(`<path d="M8 4H19L25 10V27C25 27.5523 24.5523 28 24 28H8C7.44772 28 7 27.5523 7 27V5C7 4.44772 7.44772 4 8 4Z" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"/><path d="M19 4V10H25" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>`),
-  metaTag: svgWrap(`<path d="M4 16L14 6H26V18L16 28L4 16Z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/><circle cx="20" cy="12" r="1.6" fill="currentColor"/>`)
-};
-
+// ==================== Yardımcılar ====================
 function getIconKey(ext) {
   if (!ext) return 'file';
   if (['html','css','js','ts','jsx','tsx','json','py','java','c','cpp','cs','go','rs','rb','php','swift','kt','vue','svelte'].includes(ext)) return 'code';
@@ -1152,8 +1108,6 @@ function getIconKey(ext) {
   if (ext === 'enc' || ext === 'pgp' || ext === 'gpg') return 'enc';
   return 'file';
 }
-
-// ==================== Yardımcılar ====================
 function formatSize(bytes) {
   if (bytes < 1024) return bytes + ' B';
   if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
