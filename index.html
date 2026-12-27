@@ -16,24 +16,25 @@
     color: #e8edf5;
     min-height: 100vh;
     overflow-x: hidden;
-    position: relative;
     -webkit-font-smoothing: antialiased;
-    letter-spacing: 0.01em;
   }
-  #spaceCanvas { position: fixed; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; }
+
+  /* İki canvas katmanı: statik (bir kez) + animasyon */
+  #staticCanvas { position: fixed; inset: 0; z-index: 0; display: block; pointer-events: none; }
+  #animCanvas { position: fixed; inset: 0; z-index: 1; display: block; pointer-events: none; will-change: transform; }
+
   .atmo {
-    position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    position: fixed; inset: 0; z-index: 2; pointer-events: none;
     background:
-      radial-gradient(ellipse 80% 50% at 50% 100%, rgba(40, 20, 90, 0.30), transparent 70%),
-      radial-gradient(ellipse 60% 40% at 20% 10%, rgba(20, 60, 130, 0.22), transparent 65%),
-      radial-gradient(ellipse 50% 30% at 85% 20%, rgba(130, 30, 100, 0.14), transparent 65%);
-    mix-blend-mode: screen;
+      radial-gradient(ellipse 80% 50% at 50% 100%, rgba(40, 20, 90, 0.28), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 20% 10%, rgba(20, 60, 130, 0.20), transparent 65%);
   }
   .vignette {
-    position: fixed; inset: 0; z-index: 2; pointer-events: none;
-    background: radial-gradient(ellipse at 50% 40%, transparent 30%, rgba(0, 0, 0, 0.72) 100%);
+    position: fixed; inset: 0; z-index: 3; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 40%, transparent 30%, rgba(0, 0, 0, 0.75) 100%);
   }
-  .container { position: relative; z-index: 3; max-width: 940px; margin: 0 auto; padding: 52px 20px 100px; }
+
+  .container { position: relative; z-index: 4; max-width: 940px; margin: 0 auto; padding: 52px 20px 100px; }
   header { text-align: center; margin-bottom: 44px; }
   .logo-wrap {
     width: 108px; height: 108px; margin: 0 auto 20px; position: relative;
@@ -85,24 +86,15 @@
   .search-wrap { position: relative; flex: 1; }
   .search-box {
     position: relative; border-radius: 16px;
-    background: rgba(8, 12, 20, 0.85);
+    background: rgba(8, 12, 20, 0.88);
     border: 1px solid rgba(100, 130, 200, 0.18);
-    transition: border-color 0.35s, box-shadow 0.35s, background 0.35s;
+    transition: border-color 0.35s, box-shadow 0.35s;
     overflow: hidden;
-  }
-  .search-box::before {
-    content: ''; position: absolute; inset: 0; border-radius: 16px; padding: 1px;
-    background: linear-gradient(120deg, rgba(120, 100, 255, 0.4), rgba(60, 160, 255, 0.4), rgba(240, 130, 220, 0.4));
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor; mask-composite: exclude;
-    opacity: 0; transition: opacity 0.4s; pointer-events: none;
   }
   .search-box:focus-within {
     border-color: rgba(120, 160, 255, 0.5);
-    box-shadow: 0 0 0 4px rgba(88, 140, 255, 0.08), 0 12px 40px rgba(30, 80, 180, 0.22);
-    background: rgba(10, 15, 25, 0.95);
+    box-shadow: 0 0 0 4px rgba(88, 140, 255, 0.08);
   }
-  .search-box:focus-within::before { opacity: 1; }
   .search-box input {
     width: 100%; background: transparent; border: none;
     padding: 17px 20px 17px 56px;
@@ -115,9 +107,9 @@
     position: absolute; left: 20px; top: 50%;
     transform: translateY(-50%);
     width: 20px; height: 20px; color: #64748b; pointer-events: none;
-    transition: color 0.3s, transform 0.4s;
+    transition: color 0.3s;
   }
-  .search-box:focus-within .search-icon { color: #a5b4fc; transform: translateY(-50%) scale(1.08); }
+  .search-box:focus-within .search-icon { color: #a5b4fc; }
   .search-underline {
     height: 2px; margin: 0 20px; border-radius: 1px;
     background: linear-gradient(90deg, transparent, #818cf8, #60a5fa, #f0abfc, transparent);
@@ -129,70 +121,49 @@
 
   .refresh-btn {
     flex-shrink: 0; width: 54px; height: 54px; border-radius: 16px;
-    background: rgba(8, 12, 20, 0.85);
+    background: rgba(8, 12, 20, 0.88);
     border: 1px solid rgba(100, 130, 200, 0.18);
     color: #94a3b8; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
-    transition: all 0.25s; position: relative; overflow: hidden;
+    transition: border-color 0.25s, color 0.25s;
+    position: relative;
   }
-  .refresh-btn:hover { border-color: rgba(120, 160, 255, 0.5); color: #a5b4fc; background: rgba(12, 18, 30, 0.95); }
+  .refresh-btn:hover { border-color: rgba(120, 160, 255, 0.5); color: #a5b4fc; }
   .refresh-btn:active { transform: scale(0.95); }
   .refresh-btn svg { width: 22px; height: 22px; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
   .refresh-btn.spinning svg { transform: rotate(360deg); }
   .refresh-btn .auto-dot {
     position: absolute; top: 8px; right: 8px;
     width: 6px; height: 6px; border-radius: 50%;
-    background: #4ade80; box-shadow: 0 0 8px #4ade80; opacity: 0.85;
+    background: #4ade80; box-shadow: 0 0 8px #4ade80;
   }
 
   .project-list { list-style: none; }
   .project-item {
-    position: relative;
-    /* backdrop-filter KALDIRILDI - performans için */
-    background: linear-gradient(160deg, rgba(14, 18, 28, 0.92), rgba(6, 9, 15, 0.88));
+    background: rgba(12, 16, 26, 0.88);
     border: 1px solid rgba(80, 110, 180, 0.15);
     border-radius: 18px;
     padding: 20px 24px;
     margin-bottom: 14px;
     display: flex; align-items: center; gap: 20px;
-    transition: border-color 0.3s, transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
-                box-shadow 0.35s, background 0.35s;
-    overflow: hidden;
-    /* Uzun listelerde off-screen kartları atla */
-    content-visibility: auto;
-    contain-intrinsic-size: 0 108px;
-  }
-  .project-item::before {
-    content: ''; position: absolute; top: 0; left: 24px; right: 24px; height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(140, 160, 255, 0.5), transparent);
-    opacity: 0.4; transition: opacity 0.3s;
+    transition: border-color 0.25s, background 0.25s, transform 0.15s;
+    /* GPU hızlandırma */
+    transform: translateZ(0);
+    backface-visibility: hidden;
   }
   .project-item:hover {
-    border-color: rgba(120, 160, 255, 0.4);
-    transform: translateY(-3px);
-    box-shadow: 0 16px 48px rgba(30, 60, 160, 0.28),
-                0 0 0 1px rgba(120, 160, 255, 0.12);
-    background: linear-gradient(160deg, rgba(18, 24, 38, 0.96), rgba(8, 12, 20, 0.92));
+    border-color: rgba(120, 160, 255, 0.45);
+    background: rgba(18, 24, 38, 0.95);
+    transform: translateZ(0) translateY(-2px);
   }
-  .project-item:hover::before { opacity: 1; }
-  .project-item .sweep {
-    position: absolute; inset: 0;
-    background: linear-gradient(115deg, transparent 30%, rgba(140, 180, 255, 0.10) 48%, transparent 70%);
-    transform: translateX(-100%);
-    transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
-    pointer-events: none;
-  }
-  .project-item:hover .sweep { transform: translateX(100%); }
   .project-icon {
     width: 68px; height: 68px; flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
     border-radius: 16px;
-    background: radial-gradient(circle at 25% 20%, rgba(120, 150, 255, 0.14), rgba(6, 9, 15, 0.95) 75%);
+    background: rgba(20, 28, 44, 0.75);
     border: 1px solid rgba(100, 130, 200, 0.22);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 6px 20px rgba(0, 0, 0, 0.45);
-    position: relative;
   }
-  .project-icon svg { width: 36px; height: 36px; position: relative; z-index: 1; display: block; }
+  .project-icon svg { width: 36px; height: 36px; display: block; }
   .project-info { flex: 1; min-width: 0; }
   .project-name {
     font-family: 'Space Grotesk', sans-serif;
@@ -203,11 +174,11 @@
   }
   .project-meta {
     font-size: 12.5px; color: #94a3b8;
-    display: flex; gap: 18px; flex-wrap: wrap;
+    display: flex; gap: 16px; flex-wrap: wrap;
     font-weight: 500;
   }
   .project-meta span { display: inline-flex; align-items: center; gap: 6px; }
-  .project-meta svg { width: 13px; height: 13px; opacity: 0.65; flex-shrink: 0; display: block; }
+  .project-meta svg { width: 13px; height: 13px; color: #64748b; flex-shrink: 0; display: block; }
 
   .project-actions { flex-shrink: 0; }
   .btn-download {
@@ -217,33 +188,18 @@
     font-size: 13.5px; font-weight: 600;
     letter-spacing: 0.04em;
     cursor: pointer; white-space: nowrap;
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: filter 0.2s, transform 0.15s;
     display: inline-flex; align-items: center; gap: 10px;
-    position: relative; overflow: hidden;
     padding: 0 20px 0 14px;
-    background: linear-gradient(135deg, #312e81 0%, #4c1d95 45%, #6b21a8 100%);
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #a855f7 100%);
     color: #fff;
-    box-shadow: 0 6px 20px rgba(80, 70, 230, 0.35),
-                inset 0 1px 0 rgba(255, 255, 255, 0.22);
   }
-  .btn-download::before {
-    content: ''; position: absolute; inset: 0;
-    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 45%, #a855f7 100%);
-    opacity: 0; transition: opacity 0.3s;
-  }
-  .btn-download:hover::before { opacity: 1; }
-  .btn-download:hover {
-    box-shadow: 0 10px 30px rgba(80, 70, 230, 0.55),
-                inset 0 1px 0 rgba(255, 255, 255, 0.28);
-    transform: translateY(-1px);
-  }
-  .btn-download:active { transform: scale(0.97); }
-  .btn-download > * { position: relative; z-index: 1; }
-  .btn-download:disabled { background: #1c2128; color: #64748b; box-shadow: none; cursor: not-allowed; transform: none; }
-  .btn-download:disabled::before { display: none; }
-  .btn-download .capsule { width: 26px; height: 26px; flex-shrink: 0; transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+  .btn-download:hover { filter: brightness(1.15); }
+  .btn-download:active { transform: scale(0.96); }
+  .btn-download:disabled { background: #1c2128; color: #64748b; cursor: not-allowed; filter: none; }
+  .btn-download .capsule { width: 24px; height: 24px; flex-shrink: 0; transition: transform 0.35s; color: #fff; }
   .btn-download:hover .capsule { transform: translateY(2px); }
-  .btn-download:disabled .capsule { opacity: 0.5; }
+  .btn-download:disabled .capsule { color: #64748b; }
 
   .empty, .loading { text-align: center; padding: 90px 20px; color: #94a3b8; }
   .empty .icon { width: 68px; height: 68px; margin: 0 auto 20px; opacity: 0.75; }
@@ -262,9 +218,9 @@
     padding: 11px 20px;
     font-family: 'Space Grotesk', sans-serif;
     font-size: 13px; font-weight: 600; cursor: pointer;
-    transition: all 0.25s;
+    transition: border-color 0.25s, color 0.25s;
   }
-  .btn-ghost:hover { background: rgba(30, 40, 58, 0.9); border-color: rgba(120, 160, 255, 0.55); color: #fff; }
+  .btn-ghost:hover { border-color: rgba(120, 160, 255, 0.55); color: #fff; }
   .spinner { width: 42px; height: 42px; margin: 0 auto 18px; position: relative; }
   .spinner::before, .spinner::after {
     content: ''; position: absolute; inset: 0; border-radius: 50%;
@@ -314,10 +270,6 @@
 </head>
 <body>
 
-<!-- ================================================================
-     SVG SPRITE — TÜM İKONLAR BİR KEZ TANIMLANIR
-     Kullanım: <svg class="icon"><use href="#ic-folder"/></svg>
-     ================================================================ -->
 <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
   <defs>
     <linearGradient id="g-folder" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient>
@@ -333,14 +285,12 @@
     <linearGradient id="g-apk" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#059669"/></linearGradient>
     <linearGradient id="g-enc" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></linearGradient>
     <linearGradient id="g-file" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#475569"/></linearGradient>
-    <linearGradient id="g-capsule" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#c4b5fd"/></linearGradient>
   </defs>
 
   <symbol id="ic-folder" viewBox="0 0 32 32" fill="none">
     <path d="M4 9C4 7.89543 4.89543 7 6 7H12L14.5 9.5H26C27.1046 9.5 28 10.3954 28 11.5V23C28 24.1046 27.1046 25 26 25H6C4.89543 25 4 24.1046 4 23V9Z" stroke="url(#g-folder)" stroke-width="1.7" stroke-linejoin="round"/>
     <path d="M4 13H28" stroke="url(#g-folder)" stroke-width="1.2" opacity="0.6"/>
     <path d="M9 17H23" stroke="url(#g-folder)" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
-    <path d="M9 20.5H17" stroke="url(#g-folder)" stroke-width="1.2" stroke-linecap="round" opacity="0.4"/>
   </symbol>
   <symbol id="ic-code" viewBox="0 0 32 32" fill="none">
     <path d="M10 6L4 16L10 26" stroke="url(#g-code)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -400,28 +350,33 @@
     <path d="M8 4H19L25 10V27C25 27.5523 24.5523 28 24 28H8C7.44772 28 7 27.5523 7 27V5C7 4.44772 7.44772 4 8 4Z" stroke="url(#g-file)" stroke-width="1.7" stroke-linejoin="round"/>
     <path d="M19 4V10H25" stroke="url(#g-file)" stroke-width="1.5" stroke-linejoin="round"/>
   </symbol>
-  <symbol id="ic-capsule" viewBox="0 0 28 28" fill="none">
-    <rect x="9.5" y="3" width="9" height="16" rx="4.5" stroke="url(#g-capsule)" stroke-width="1.4" fill="rgba(255,255,255,0.08)"/>
-    <path d="M14 7 L 14.7 9.8 L 17.5 10.5 L 14.7 11.2 L 14 14 L 13.3 11.2 L 10.5 10.5 L 13.3 9.8 Z" fill="url(#g-capsule)"/>
-    <path d="M14 19 L 14 22" stroke="url(#g-capsule)" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>
-    <circle cx="14" cy="24" r="1.1" fill="url(#g-capsule)"/>
-    <circle cx="14" cy="26" r="0.7" fill="url(#g-capsule)" opacity="0.55"/>
+
+  <!-- İndirme kapsülü - currentColor kullanır -->
+  <symbol id="ic-capsule" viewBox="0 0 28 28">
+    <rect x="9.5" y="3" width="9" height="16" rx="4.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+    <path d="M14 7 L 14.7 9.8 L 17.5 10.5 L 14.7 11.2 L 14 14 L 13.3 11.2 L 10.5 10.5 L 13.3 9.8 Z" fill="currentColor"/>
+    <path d="M14 19 L 14 22" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>
+    <circle cx="14" cy="24" r="1.1" fill="currentColor"/>
+    <circle cx="14" cy="26" r="0.7" fill="currentColor" opacity="0.55"/>
   </symbol>
-  <symbol id="ic-meta-size" viewBox="0 0 32 32" fill="none">
-    <path d="M4 8H28V24H4Z" stroke="currentColor" stroke-width="1.6"/>
-    <path d="M4 12H28" stroke="currentColor" stroke-width="1.4"/>
+
+  <!-- Basit meta ikonlar (16x16, tek renk) -->
+  <symbol id="ic-msize" viewBox="0 0 16 16">
+    <rect x="2" y="4" width="12" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <path d="M2 6.5H14" stroke="currentColor" stroke-width="1.3"/>
   </symbol>
-  <symbol id="ic-meta-type" viewBox="0 0 32 32" fill="none">
-    <path d="M8 4H19L25 10V27C25 27.5523 24.5523 28 24 28H8C7.44772 28 7 27.5523 7 27V5C7 4.44772 7.44772 4 8 4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-    <path d="M19 4V10H25" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  <symbol id="ic-mtype" viewBox="0 0 16 16">
+    <path d="M4 2H10L12 4V14H4Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M10 2V4H12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
   </symbol>
-  <symbol id="ic-meta-tag" viewBox="0 0 32 32" fill="none">
-    <path d="M4 16L14 6H26V18L16 28L4 16Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-    <circle cx="20" cy="12" r="1.6" fill="currentColor"/>
+  <symbol id="ic-mtag" viewBox="0 0 16 16">
+    <path d="M2 8L7 3H13V9L8 14Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+    <circle cx="10" cy="6" r="1" fill="currentColor"/>
   </symbol>
 </svg>
 
-<canvas id="spaceCanvas"></canvas>
+<canvas id="staticCanvas"></canvas>
+<canvas id="animCanvas"></canvas>
 <div class="atmo"></div>
 <div class="vignette"></div>
 
@@ -451,8 +406,6 @@
         <g stroke="url(#ringGrad)" stroke-width="0.8" opacity="0.7">
           <line x1="60" y1="4" x2="60" y2="10"/><line x1="60" y1="110" x2="60" y2="116"/>
           <line x1="4" y1="60" x2="10" y2="60"/><line x1="110" y1="60" x2="116" y2="60"/>
-          <line x1="20" y1="20" x2="24" y2="24"/><line x1="100" y1="20" x2="96" y2="24"/>
-          <line x1="20" y1="100" x2="24" y2="96"/><line x1="100" y1="100" x2="96" y2="96"/>
         </g>
         <circle cx="60" cy="60" r="40" stroke="url(#ringGrad2)" stroke-width="0.6" fill="none" opacity="0.5" stroke-dasharray="3 4"/>
         <ellipse cx="60" cy="60" rx="30" ry="11" stroke="url(#ringGrad)" stroke-width="0.8" fill="none" opacity="0.6" transform="rotate(-30 60 60)"/>
@@ -466,7 +419,7 @@
         <circle cx="60" cy="60" r="3" fill="#fff"/>
       </svg>
       <div class="logo-counter">
-        <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 40 40">
           <defs>
             <linearGradient id="hexG" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#c4b5fd"/>
@@ -501,7 +454,7 @@
       <div class="search-underline"></div>
     </div>
     <button class="refresh-btn" id="refreshBtn" onclick="manualRefresh()" title="Yenile">
-      <span class="auto-dot" title="Otomatik yenileme açık"></span>
+      <span class="auto-dot"></span>
       <svg viewBox="0 0 24 24" fill="none">
         <path d="M20 12C20 16.4183 16.4183 20 12 20C9.6 20 7.45 18.95 6 17.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
         <path d="M4 12C4 7.58172 7.58172 4 12 4C14.4 4 16.55 5.05 18 6.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
@@ -549,34 +502,29 @@ let isFirstLoad = true;
 let lastDataHash = '';
 let searchTimer = null;
 
-// ==================== İkon HTML Cache ====================
-const ICON_CACHE = {};
-function iconHtml(key) {
-  return ICON_CACHE[key] || (ICON_CACHE[key] =
-    `<svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><use href="#ic-${key}"/></svg>`);
-}
-const META_CACHE = {};
-function metaIcon(key) {
-  return META_CACHE[key] || (META_CACHE[key] =
-    `<svg viewBox="0 0 32 32" aria-hidden="true"><use href="#ic-meta-${key}"/></svg>`);
-}
-const CAPSULE_SVG = `<svg class="capsule" viewBox="0 0 28 28" aria-hidden="true"><use href="#ic-capsule"/></svg>`;
+// Canvas kontrolü (render sırasında duraklatmak için)
+const canvasState = {
+  rendering: false,
+  scrolling: false
+};
 
-// ==================== Uzay Arka Planı ====================
+// ==================== Uzay Arka Planı (2 katman) ====================
 (function initSpace() {
-  const canvas = document.getElementById('spaceCanvas');
-  const ctx = canvas.getContext('2d');
+  const staticCanvas = document.getElementById('staticCanvas');
+  const animCanvas = document.getElementById('animCanvas');
+  const sctx = staticCanvas.getContext('2d');
+  const actx = animCanvas.getContext('2d');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W, H, DPR;
-  let staticLayer = null;
+
+  let W = 0, H = 0, DPR = 1;
   let twinklers = [], galaxy = [], orbits = [], shooters = [];
   let comet = null;
   const spriteCache = {};
-  let frame = 0;
+  let lastDraw = 0;
 
   function makeSprite(color) {
     if (spriteCache[color]) return spriteCache[color];
-    const size = 32;
+    const size = 24;
     const c = document.createElement('canvas');
     c.width = c.height = size;
     const g = c.getContext('2d');
@@ -592,50 +540,50 @@ const CAPSULE_SVG = `<svg class="capsule" viewBox="0 0 28 28" aria-hidden="true"
 
   function resize() {
     DPR = Math.min(window.devicePixelRatio || 1, 1.25);
-    W = canvas.width = Math.floor(window.innerWidth * DPR);
-    H = canvas.height = Math.floor(window.innerHeight * DPR);
-    canvas.style.width = window.innerWidth + 'px';
-    canvas.style.height = window.innerHeight + 'px';
+    W = Math.floor(window.innerWidth * DPR);
+    H = Math.floor(window.innerHeight * DPR);
+    staticCanvas.width = animCanvas.width = W;
+    staticCanvas.height = animCanvas.height = H;
+    staticCanvas.style.width = animCanvas.style.width = window.innerWidth + 'px';
+    staticCanvas.style.height = animCanvas.style.height = window.innerHeight + 'px';
     build();
   }
 
   function build() {
     const area = (W * H) / (DPR * DPR);
 
-    staticLayer = document.createElement('canvas');
-    staticLayer.width = W;
-    staticLayer.height = H;
-    const sctx = staticLayer.getContext('2d');
-
-    const staticCount = Math.min(600, Math.floor(area / 2200));
+    // === STATİK KATMAN — BİR KEZ ÇİZİLİR ===
+    sctx.clearRect(0, 0, W, H);
+    const staticCount = Math.min(500, Math.floor(area / 2500));
     const colors = ['#ffffff', '#e0ecff', '#fff4d6', '#ffd9c8', '#a5c8ff'];
     for (let i = 0; i < staticCount; i++) {
       const x = Math.random() * W, y = Math.random() * H;
-      const size = (Math.random() * 1.3 + 0.3) * DPR;
-      const color = colors[Math.floor(Math.random() * colors.length)];
-      sctx.globalAlpha = Math.random() * 0.55 + 0.15;
-      sctx.fillStyle = color;
+      const size = (Math.random() * 1.2 + 0.3) * DPR;
+      sctx.globalAlpha = Math.random() * 0.5 + 0.15;
+      sctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
       sctx.beginPath(); sctx.arc(x, y, size, 0, Math.PI * 2); sctx.fill();
     }
-    const glowCount = Math.min(50, Math.floor(area / 20000));
+    // Parlak statik yıldızlar
+    const glowCount = Math.min(30, Math.floor(area / 30000));
     for (let i = 0; i < glowCount; i++) {
       const x = Math.random() * W, y = Math.random() * H;
       const color = colors[Math.floor(Math.random() * colors.length)];
       const sprite = makeSprite(color);
       const size = (Math.random() * 1.6 + 1.2) * DPR * 6;
-      sctx.globalAlpha = Math.random() * 0.6 + 0.5;
+      sctx.globalAlpha = Math.random() * 0.5 + 0.4;
       sctx.drawImage(sprite, x - size/2, y - size/2, size, size);
     }
     sctx.globalAlpha = 1;
 
+    // === ANİMASYON KATMANI — SADECE HAREKETLİ ÖĞELER ===
     twinklers = [];
-    const twCount = reduceMotion ? 0 : Math.min(60, Math.floor(area / 15000));
+    const twCount = reduceMotion ? 0 : Math.min(40, Math.floor(area / 20000));
     for (let i = 0; i < twCount; i++) {
       twinklers.push({
         x: Math.random() * W, y: Math.random() * H,
         color: colors[Math.floor(Math.random() * colors.length)],
-        scale: (Math.random() * 1.5 + 0.8) * DPR,
-        alpha: Math.random() * 0.5 + 0.4,
+        scale: (Math.random() * 1.4 + 0.8) * DPR,
+        alpha: Math.random() * 0.45 + 0.4,
         twSpeed: Math.random() * 0.03 + 0.01,
         twPhase: Math.random() * Math.PI * 2
       });
@@ -646,7 +594,7 @@ const CAPSULE_SVG = `<svg class="capsule" viewBox="0 0 28 28" aria-hidden="true"
       const cx = W * 0.5, cy = H * 0.5;
       const maxR = Math.max(W, H) * 0.42;
       const arms = 3;
-      const perArm = Math.min(60, Math.floor(area / 12000));
+      const perArm = Math.min(34, Math.floor(area / 20000)); // 3×34 = 102 toplam
       const gColors = ['#fffbe6', '#ffe4b5', '#e0ecff', '#a5c8ff'];
       for (let a = 0; a < arms; a++) {
         for (let i = 0; i < perArm; i++) {
@@ -657,7 +605,7 @@ const CAPSULE_SVG = `<svg class="capsule" viewBox="0 0 28 28" aria-hidden="true"
           galaxy.push({
             radius: Math.max(0, r + (Math.random() - 0.5) * r * 0.15),
             angle: baseAngle + (Math.random() - 0.5) * 0.2,
-            size: (Math.random() * 0.8 + 0.5) * DPR * (1 - ratio * 0.4),
+            size: (Math.random() * 0.7 + 0.5) * DPR * (1 - ratio * 0.4),
             color: gColors[Math.floor(ratio * gColors.length)],
             alpha: (1 - ratio * 0.65) * (Math.random() * 0.4 + 0.35),
             speed: 0.00035 / (1 + ratio * 0.8),
@@ -667,70 +615,69 @@ const CAPSULE_SVG = `<svg class="capsule" viewBox="0 0 28 28" aria-hidden="true"
         }
       }
       orbits = [
-        { rx: Math.min(W, H) * 0.38, ry: Math.min(W, H) * 0.12, rot: -0.3, speed: 0.00022, angle: 0, color: '#818cf8' },
-        { rx: Math.min(W, H) * 0.38, ry: Math.min(W, H) * 0.12, rot: 1.2, speed: 0.00030, angle: 3.0, color: '#f0abfc' }
+        { rx: Math.min(W, H) * 0.38, ry: Math.min(W, H) * 0.12, rot: -0.3, speed: 0.00022, angle: 0, color: '#818cf8' }
       ];
     }
   }
 
-  function drawGalaxy() {
+  function drawAnim() {
+    actx.clearRect(0, 0, W, H);
+
     const cx = W * 0.5, cy = H * 0.5;
-    const coreR = Math.min(W, H) * 0.16;
-    const cg = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreR);
-    cg.addColorStop(0, 'rgba(255, 240, 200, 0.28)');
-    cg.addColorStop(0.4, 'rgba(255, 210, 140, 0.10)');
+    // Çekirdek
+    const coreR = Math.min(W, H) * 0.14;
+    const cg = actx.createRadialGradient(cx, cy, 0, cx, cy, coreR);
+    cg.addColorStop(0, 'rgba(255, 240, 200, 0.25)');
+    cg.addColorStop(0.4, 'rgba(255, 210, 140, 0.08)');
     cg.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    ctx.fillStyle = cg;
-    ctx.beginPath(); ctx.arc(cx, cy, coreR, 0, Math.PI * 2); ctx.fill();
+    actx.fillStyle = cg;
+    actx.beginPath(); actx.arc(cx, cy, coreR, 0, Math.PI * 2); actx.fill();
+
+    // Galaksi
     for (const p of galaxy) {
       p.angle += p.speed; p.twPhase += p.twSpeed;
       const tw = Math.sin(p.twPhase) * 0.25 + 0.75;
       const x = cx + Math.cos(p.angle) * p.radius;
       const y = cy + Math.sin(p.angle) * p.radius;
       if (x < -10 || x > W + 10 || y < -10 || y > H + 10) continue;
-      ctx.globalAlpha = p.alpha * tw;
-      ctx.fillStyle = p.color;
-      ctx.beginPath(); ctx.arc(x, y, p.size, 0, Math.PI * 2); ctx.fill();
+      actx.globalAlpha = p.alpha * tw;
+      actx.fillStyle = p.color;
+      actx.beginPath(); actx.arc(x, y, p.size, 0, Math.PI * 2); actx.fill();
     }
-    ctx.globalAlpha = 1;
-  }
+    actx.globalAlpha = 1;
 
-  function drawOrbits() {
-    const cx = W * 0.5, cy = H * 0.5;
+    // Yörünge
     for (const o of orbits) {
-      ctx.save();
-      ctx.translate(cx, cy); ctx.rotate(o.rot);
-      ctx.strokeStyle = o.color; ctx.globalAlpha = 0.10;
-      ctx.lineWidth = 0.8 * DPR;
-      ctx.beginPath(); ctx.ellipse(0, 0, o.rx, o.ry, 0, 0, Math.PI * 2); ctx.stroke();
+      actx.save();
+      actx.translate(cx, cy); actx.rotate(o.rot);
+      actx.strokeStyle = o.color; actx.globalAlpha = 0.10;
+      actx.lineWidth = 0.8 * DPR;
+      actx.beginPath(); actx.ellipse(0, 0, o.rx, o.ry, 0, 0, Math.PI * 2); actx.stroke();
       o.angle += o.speed;
       const px = Math.cos(o.angle) * o.rx;
       const py = Math.sin(o.angle) * o.ry;
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = o.color;
-      ctx.beginPath(); ctx.arc(px, py, 1.6 * DPR, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#fff';
-      ctx.beginPath(); ctx.arc(px, py, 0.7 * DPR, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
+      actx.globalAlpha = 1;
+      actx.fillStyle = o.color;
+      actx.beginPath(); actx.arc(px, py, 1.6 * DPR, 0, Math.PI * 2); actx.fill();
+      actx.fillStyle = '#fff';
+      actx.beginPath(); actx.arc(px, py, 0.7 * DPR, 0, Math.PI * 2); actx.fill();
+      actx.restore();
     }
-    ctx.globalAlpha = 1;
-  }
+    actx.globalAlpha = 1;
 
-  function drawTwinklers() {
+    // Twinklers (sprite ile)
     for (const s of twinklers) {
       s.twPhase += s.twSpeed;
       const tw = Math.sin(s.twPhase) * 0.35 + 0.65;
       const sprite = makeSprite(s.color);
       const size = s.scale * 6;
-      ctx.globalAlpha = s.alpha * tw;
-      ctx.drawImage(sprite, s.x - size/2, s.y - size/2, size, size);
+      actx.globalAlpha = s.alpha * tw;
+      actx.drawImage(sprite, s.x - size/2, s.y - size/2, size, size);
     }
-    ctx.globalAlpha = 1;
-  }
+    actx.globalAlpha = 1;
 
-  function spawnShooter() {
-    if (shooters.length >= 2) return;
-    if (Math.random() < 0.0025) {
+    // Kayan yıldız
+    if (shooters.length < 1 && Math.random() < 0.002) {
       shooters.push({
         x: Math.random() * W * 0.9, y: Math.random() * H * 0.5,
         vx: (Math.random() * 5 + 8) * DPR, vy: (Math.random() * 2.5 + 2) * DPR,
@@ -738,10 +685,6 @@ const CAPSULE_SVG = `<svg class="capsule" viewBox="0 0 28 28" aria-hidden="true"
         length: 90 + Math.random() * 100
       });
     }
-  }
-
-  function drawShooters() {
-    spawnShooter();
     for (let i = shooters.length - 1; i >= 0; i--) {
       const s = shooters[i];
       s.x += s.vx; s.y += s.vy; s.life++;
@@ -749,20 +692,19 @@ const CAPSULE_SVG = `<svg class="capsule" viewBox="0 0 28 28" aria-hidden="true"
       const alpha = Math.sin(p * Math.PI);
       const tx = s.x - s.vx * (s.length / 12);
       const ty = s.y - s.vy * (s.length / 12);
-      const g = ctx.createLinearGradient(s.x, s.y, tx, ty);
+      const g = actx.createLinearGradient(s.x, s.y, tx, ty);
       g.addColorStop(0, `rgba(255, 255, 255, ${alpha})`);
       g.addColorStop(0.4, `rgba(180, 210, 255, ${alpha * 0.6})`);
       g.addColorStop(1, 'rgba(255, 255, 255, 0)');
-      ctx.strokeStyle = g; ctx.lineWidth = 1.4 * DPR; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(tx, ty); ctx.stroke();
-      ctx.beginPath(); ctx.arc(s.x, s.y, 1.6 * DPR, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`; ctx.fill();
+      actx.strokeStyle = g; actx.lineWidth = 1.4 * DPR; actx.lineCap = 'round';
+      actx.beginPath(); actx.moveTo(s.x, s.y); actx.lineTo(tx, ty); actx.stroke();
+      actx.beginPath(); actx.arc(s.x, s.y, 1.6 * DPR, 0, Math.PI * 2);
+      actx.fillStyle = `rgba(255, 255, 255, ${alpha})`; actx.fill();
       if (s.life >= s.maxLife) shooters.splice(i, 1);
     }
-  }
 
-  function drawComet() {
-    if (!comet && Math.random() < 0.0012) {
+    // Kuyruklu yıldız
+    if (!comet && Math.random() < 0.001) {
       const fromLeft = Math.random() < 0.5;
       comet = {
         x: fromLeft ? -40 : W + 40,
@@ -773,48 +715,57 @@ const CAPSULE_SVG = `<svg class="capsule" viewBox="0 0 28 28" aria-hidden="true"
         tailLen: 120 + Math.random() * 60
       };
     }
-    if (!comet) return;
-    comet.x += comet.vx; comet.y += comet.vy; comet.life++;
-    const tx = comet.x - Math.sign(comet.vx) * comet.tailLen;
-    const ty = comet.y - comet.vy * (comet.tailLen / Math.abs(comet.vx));
-    const g = ctx.createLinearGradient(comet.x, comet.y, tx, ty);
-    g.addColorStop(0, 'rgba(255, 230, 180, 0.8)');
-    g.addColorStop(0.3, 'rgba(200, 180, 255, 0.4)');
-    g.addColorStop(1, 'rgba(100, 120, 220, 0)');
-    ctx.strokeStyle = g; ctx.lineWidth = 1.8 * DPR; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(comet.x, comet.y); ctx.lineTo(tx, ty); ctx.stroke();
-    ctx.fillStyle = 'rgba(255, 250, 230, 0.95)';
-    ctx.beginPath(); ctx.arc(comet.x, comet.y, 2 * DPR, 0, Math.PI * 2); ctx.fill();
-    if (comet.x < -200 * DPR || comet.x > W + 200 * DPR || comet.life >= comet.maxLife) comet = null;
-  }
-
-  function draw() {
-    frame++;
-    if (frame % 2 === 0 || reduceMotion) {
-      ctx.clearRect(0, 0, W, H);
-      ctx.drawImage(staticLayer, 0, 0);
-      if (!reduceMotion) {
-        drawGalaxy();
-        drawOrbits();
-        drawTwinklers();
-        drawShooters();
-        drawComet();
-      } else {
-        drawTwinklers();
-      }
+    if (comet) {
+      comet.x += comet.vx; comet.y += comet.vy; comet.life++;
+      const tx = comet.x - Math.sign(comet.vx) * comet.tailLen;
+      const ty = comet.y - comet.vy * (comet.tailLen / Math.abs(comet.vx));
+      const g = actx.createLinearGradient(comet.x, comet.y, tx, ty);
+      g.addColorStop(0, 'rgba(255, 230, 180, 0.8)');
+      g.addColorStop(0.3, 'rgba(200, 180, 255, 0.4)');
+      g.addColorStop(1, 'rgba(100, 120, 220, 0)');
+      actx.strokeStyle = g; actx.lineWidth = 1.8 * DPR; actx.lineCap = 'round';
+      actx.beginPath(); actx.moveTo(comet.x, comet.y); actx.lineTo(tx, ty); actx.stroke();
+      actx.fillStyle = 'rgba(255, 250, 230, 0.95)';
+      actx.beginPath(); actx.arc(comet.x, comet.y, 2 * DPR, 0, Math.PI * 2); actx.fill();
+      if (comet.x < -200 * DPR || comet.x > W + 200 * DPR || comet.life >= comet.maxLife) comet = null;
     }
-    requestAnimationFrame(draw);
   }
 
-  window.addEventListener('resize', resize);
+  function loop(now) {
+    requestAnimationFrame(loop);
+
+    // Duraklatma kontrolleri
+    if (canvasState.rendering) return;
+    if (canvasState.scrolling) return;
+    if (document.hidden) return;
+    if (reduceMotion) return;
+
+    // 30 FPS sınırı
+    if (now - lastDraw < 33) return;
+    lastDraw = now;
+
+    drawAnim();
+  }
+
+  window.addEventListener('resize', () => {
+    clearTimeout(window._resizeTimer);
+    window._resizeTimer = setTimeout(resize, 200);
+  });
+
   resize();
-  draw();
+  if (!reduceMotion) requestAnimationFrame(loop);
 })();
 
+// ==================== Scroll tespiti (canvas'ı duraklat) ====================
+let scrollTimer;
+window.addEventListener('scroll', () => {
+  canvasState.scrolling = true;
+  clearTimeout(scrollTimer);
+  scrollTimer = setTimeout(() => { canvasState.scrolling = false; }, 180);
+}, { passive: true });
+
 // ==================== Yardımcı ====================
-function encodePath(path) {
-  return path.split('/').map(encodeURIComponent).join('/');
-}
+function encodePath(path) { return path.split('/').map(encodeURIComponent).join('/'); }
 
 async function detectBranch() {
   if (OWNER === 'kullanici_adiniz' || REPO === 'depo_adiniz') {
@@ -941,7 +892,7 @@ async function loadProjects(silent) {
     } else {
       emptyEl.style.display = 'none';
       subtitleEl.textContent = `${projects.length} proje · ${totalFiles} dosya`;
-      buildList();
+      await buildList();
       if (silent && changed) showToast(`${projects.length} proje güncellendi`);
     }
   } catch (e) {
@@ -956,50 +907,83 @@ async function loadProjects(silent) {
   }
 }
 
-// ==================== Liste Oluştur (bir kez) ====================
-function buildList() {
+// ==================== Batch Render ====================
+async function buildList() {
   const list = document.getElementById('projectList');
-  const frag = document.createDocumentFragment();
+  list.innerHTML = '';
 
-  for (const p of projects) {
-    const isFolder = p.type === 'folder';
-    const iconKey = isFolder ? 'folder' : (getIconKey(p.extensions[0]) || 'file');
-    const sizeStr = formatSize(p.size);
-    const typeStr = isFolder
-      ? `${p.files.length} dosya`
-      : (p.extensions[0] ? p.extensions[0].toUpperCase() : 'Dosya');
-    const extStr = p.extensions.slice(0, 3).join(' · ').toUpperCase();
+  // Canvas'ı duraklat
+  canvasState.rendering = true;
 
-    const li = document.createElement('li');
-    li.className = 'project-item';
-    li.dataset.name = p.name.toLowerCase();
-    li.innerHTML = `
-      <span class="sweep"></span>
-      <div class="project-icon">${iconHtml(iconKey)}</div>
-      <div class="project-info">
-        <div class="project-name" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</div>
-        <div class="project-meta">
-          <span>${metaIcon('size')} ${sizeStr}</span>
-          <span>${metaIcon('type')} ${typeStr}</span>
-          ${extStr ? `<span>${metaIcon('tag')} ${extStr}</span>` : ''}
-        </div>
-      </div>
-      <div class="project-actions">
-        <button class="btn-download" onclick="downloadProject('${escapeHtml(p.name)}', this)">
-          ${CAPSULE_SVG}
-          <span class="label">İndir</span>
-        </button>
-      </div>
-    `;
-    frag.appendChild(li);
+  const CHUNK_SIZE = 8;
+  for (let i = 0; i < projects.length; i += CHUNK_SIZE) {
+    const chunk = projects.slice(i, i + CHUNK_SIZE);
+    const frag = document.createDocumentFragment();
+    for (const p of chunk) {
+      frag.appendChild(createCardElement(p));
+    }
+    list.appendChild(frag);
+    // Her frame bir chunk — tarayıcı nefes alsın
+    await new Promise(r => requestAnimationFrame(r));
   }
 
-  list.innerHTML = '';
-  list.appendChild(frag);
   filterProjects();
+
+  // Canvas'ı 250ms sonra tekrar başlat
+  setTimeout(() => { canvasState.rendering = false; }, 250);
 }
 
-// ==================== Arama (debounce + toggle) ====================
+function createCardElement(p) {
+  const isFolder = p.type === 'folder';
+  const iconKey = isFolder ? 'folder' : (getIconKey(p.extensions[0]) || 'file');
+  const sizeStr = formatSize(p.size);
+  const typeStr = isFolder
+    ? `${p.files.length} dosya`
+    : (p.extensions[0] ? p.extensions[0].toUpperCase() : 'Dosya');
+  const extStr = p.extensions.slice(0, 3).join(' · ').toUpperCase();
+
+  const li = document.createElement('li');
+  li.className = 'project-item';
+  li.dataset.name = p.name.toLowerCase();
+
+  // İkon
+  const icon = document.createElement('div');
+  icon.className = 'project-icon';
+  icon.innerHTML = `<svg viewBox="0 0 32 32"><use href="#ic-${iconKey}"/></svg>`;
+
+  // Bilgi
+  const info = document.createElement('div');
+  info.className = 'project-info';
+
+  const name = document.createElement('div');
+  name.className = 'project-name';
+  name.textContent = p.name;
+  name.title = p.name;
+
+  const meta = document.createElement('div');
+  meta.className = 'project-meta';
+  meta.innerHTML = `
+    <span><svg viewBox="0 0 16 16"><use href="#ic-msize"/></svg>${sizeStr}</span>
+    <span><svg viewBox="0 0 16 16"><use href="#ic-mtype"/></svg>${typeStr}</span>
+    ${extStr ? `<span><svg viewBox="0 0 16 16"><use href="#ic-mtag"/></svg>${extStr}</span>` : ''}
+  `;
+
+  info.appendChild(name);
+  info.appendChild(meta);
+
+  // İndirme butonu
+  const btn = document.createElement('button');
+  btn.className = 'btn-download';
+  btn.innerHTML = `<svg class="capsule" viewBox="0 0 28 28"><use href="#ic-capsule"/></svg><span class="label">İndir</span>`;
+  btn.addEventListener('click', () => downloadProject(p.name, btn));
+
+  li.appendChild(icon);
+  li.appendChild(info);
+  li.appendChild(btn);
+  return li;
+}
+
+// ==================== Arama ====================
 function onSearchInput() {
   clearTimeout(searchTimer);
   searchTimer = setTimeout(filterProjects, 120);
@@ -1118,11 +1102,6 @@ function getExt(path) {
   const name = path.split('/').pop();
   const idx = name.lastIndexOf('.');
   return idx > 0 ? name.slice(idx + 1).toLowerCase() : '';
-}
-function escapeHtml(str) {
-  const div = document.createElement('div');
-  div.textContent = str;
-  return div.innerHTML;
 }
 function showToast(msg, isError) {
   const t = document.getElementById('toast');
