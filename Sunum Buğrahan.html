@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Buğrahan Değirmenci</title>
+<style>
+  :root{
+    --bg:#000;
+    --panel:rgba(10,10,10,.78);
+    --line:rgba(255,255,255,.14);
+    --orange:#ff6b1a;
+    --blue:#4a9eff;
+    --text:#f4f4f4;
+    --muted:#8a8a8a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    background:#000;
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ===== ARKA PLAN ===== */
+  .pulse-bg{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(circle at 50% 50%, rgba(255,107,26,.18), transparent 55%);
+    animation:pulseBg 3s ease-in-out infinite;
+  }
+  @keyframes pulseBg{
+    0%,100%{opacity:.4;transform:scale(1);}
+    50%{opacity:.9;transform:scale(1.15);}
+  }
+  .conic{
+    position:fixed;inset:-50%;z-index:0;pointer-events:none;
+    background:conic-gradient(from 0deg, transparent 0deg, rgba(255,107,26,.08) 40deg, transparent 80deg, transparent 360deg);
+    animation:conicSpin 20s linear infinite;
+    filter:blur(30px);
+  }
+  @keyframes conicSpin{to{transform:rotate(360deg);}}
+  .bg-blur{
+    position:fixed;inset:-15%;
+    background:
+      radial-gradient(circle at 30% 35%, rgba(255,107,26,.14), transparent 45%),
+      radial-gradient(circle at 70% 65%, rgba(255,255,255,.05), transparent 50%);
+    filter:blur(80px);
+    z-index:0;
+    animation:bgDrift 12s ease-in-out infinite alternate;
+  }
+  @keyframes bgDrift{
+    from{transform:translate(-4%,-4%) scale(1);}
+    to{transform:translate(4%,4%) scale(1.18);}
+  }
+  .grid{
+    position:fixed;inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(circle at center, black 20%, transparent 80%);
+    -webkit-mask-image:radial-gradient(circle at center, black 20%, transparent 80%);
+    z-index:0;
+    animation:gridShift 6s linear infinite;
+  }
+  @keyframes gridShift{
+    to{background-position:56px 56px, 56px 56px;}
+  }
+  .scan{
+    position:fixed;left:0;right:0;height:220px;z-index:1;pointer-events:none;
+    background:linear-gradient(to bottom, transparent, rgba(255,107,26,.09), transparent);
+    animation:scanMove 3.5s linear infinite;
+  }
+  @keyframes scanMove{
+    from{transform:translateY(-220px);}
+    to{transform:translateY(100vh);}
+  }
+  .grain{
+    position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.08;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation:grainShift .35s steps(4) infinite;
+  }
+  @keyframes grainShift{
+    0%{transform:translate(0,0);}
+    25%{transform:translate(-3%,3%);}
+    50%{transform:translate(3%,-2%);}
+    75%{transform:translate(-2%,-3%);}
+    100%{transform:translate(2%,2%);}
+  }
+  .vignette{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(circle at center, transparent 40%, rgba(0,0,0,.92) 100%);
+  }
+  .lines{
+    position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.15;
+    background:repeating-linear-gradient(to bottom, transparent 0, transparent 2px, rgba(255,255,255,.03) 3px);
+  }
+
+  /* ===== SAHNE ===== */
+  .stage{
+    position:relative;z-index:2;
+    width:100vw;height:100vh;
+    display:grid;place-items:center;
+    padding:clamp(8px,2vh,24px);
+  }
+  .slide{
+    position:absolute;
+    width:min(94vw,1020px);
+    max-height:calc(100vh - 90px);
+    overflow:hidden;
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .25s ease;
+    text-align:center;
+    padding:10px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+  }
+  .slide.active{opacity:1;visibility:visible;}
+
+  /* ===== AÇILIŞ ===== */
+  .intro-line{
+    display:flex;align-items:baseline;justify-content:center;
+    gap:clamp(10px,3vw,28px);flex-wrap:wrap;
+  }
+  .intro-word{font-weight:900;line-height:1;letter-spacing:-.03em;opacity:0;}
+  .intro-word.small{font-size:clamp(1.6rem,5vw,2.8rem);color:var(--muted);font-weight:400;}
+  .intro-word.small.show{animation:slamIn .45s cubic-bezier(.2,1.2,.4,1) forwards;}
+  .intro-word.big{
+    font-size:clamp(2.2rem,9vw,7rem);
+    background:linear-gradient(110deg,#fff 0%,#fff 30%,var(--orange) 55%,#fff 80%,#fff 100%);
+    background-size:250% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 50px rgba(255,107,26,.5));
+  }
+  .intro-word.big.show{
+    animation:explodeIn .7s cubic-bezier(.2,1.4,.4,1) forwards, shine 3s linear 1s infinite;
+  }
+  @keyframes slamIn{
+    0%{opacity:0;transform:translateY(-80px) scale(1.6);filter:blur(20px);}
+    60%{opacity:1;transform:translateY(6px) scale(.96);filter:blur(0);}
+    100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0);}
+  }
+  @keyframes explodeIn{
+    0%{opacity:0;transform:scale(.3) rotate(-8deg);filter:blur(30px);}
+    50%{opacity:1;transform:scale(1.15) rotate(2deg);filter:blur(0);}
+    70%{transform:scale(.94) rotate(-1deg);}
+    100%{opacity:1;transform:scale(1) rotate(0);filter:blur(0);}
+  }
+  @keyframes shine{to{background-position:250% center;}}
+  .intro-cursor{
+    display:inline-block;width:5px;height:.82em;background:var(--orange);
+    vertical-align:-.06em;margin-left:6px;
+    box-shadow:0 0 24px var(--orange), 0 0 48px var(--orange);
+    animation:blink .5s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+  .intro-sub{
+    margin-top:clamp(18px,4vh,36px);
+    font-size:clamp(.75rem,2.2vw,1.05rem);
+    color:var(--muted);letter-spacing:.4em;text-transform:uppercase;
+    opacity:0;
+  }
+  .intro-sub.show{animation:flashIn .6s cubic-bezier(.2,1,.4,1) forwards;}
+  @keyframes flashIn{
+    0%{opacity:0;letter-spacing:1.5em;filter:blur(15px);}
+    60%{opacity:1;letter-spacing:.32em;filter:blur(0);}
+    100%{opacity:1;letter-spacing:.4em;filter:blur(0);}
+  }
+
+  /* ===== BAŞLIK ===== */
+  .section-title{
+    font-size:clamp(1.3rem,4.5vw,2.6rem);
+    font-weight:900;letter-spacing:-.03em;line-height:1.15;
+    opacity:0;
+    margin-bottom:clamp(6px,1.5vh,14px);
+  }
+  .section-title.show{animation:titleSlam .55s cubic-bezier(.2,1.3,.4,1) forwards;}
+  .section-title span{color:var(--orange);text-shadow:0 0 30px rgba(255,107,26,.6);}
+  @keyframes titleSlam{
+    0%{opacity:0;transform:translateY(-60px) scale(1.4);filter:blur(18px);}
+    60%{opacity:1;transform:translateY(8px) scale(.97);filter:blur(0);}
+    100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0);}
+  }
+  .section-sub{
+    color:var(--muted);
+    font-size:clamp(.78rem,2.1vw,1rem);
+    margin:0 auto clamp(12px,2.5vh,24px);
+    max-width:60ch;line-height:1.55;
+    opacity:0;
+  }
+  .section-sub.show{animation:slideUp .5s .15s cubic-bezier(.2,1,.4,1) forwards;}
+  @keyframes slideUp{
+    from{opacity:0;transform:translateY(30px);filter:blur(8px);}
+    to{opacity:1;transform:translateY(0);filter:blur(0);}
+  }
+
+  /* Teknik kutu */
+  .tech-box{
+    max-width:760px;margin:0 auto;
+    padding:clamp(12px,2vh,18px) clamp(16px,2.5vw,22px);
+    background:rgba(255,107,26,.05);
+    border:1px solid rgba(255,107,26,.25);
+    border-left:3px solid var(--orange);
+    text-align:left;
+    opacity:0;transform:translateX(-30px);
+    font-size:clamp(.76rem,2vw,.86rem);line-height:1.7;color:var(--muted);
+  }
+  .tech-box.show{animation:slideRight .5s .2s cubic-bezier(.2,1,.4,1) forwards;}
+  .tech-box strong{color:var(--orange);}
+  .tech-box ul{margin:6px 0 0 16px;padding:0;}
+  .tech-box li{margin-bottom:4px;line-height:1.55;}
+  @keyframes slideRight{to{opacity:1;transform:translateX(0);}}
+
+  .source{
+    max-width:760px;margin:clamp(8px,1.5vh,12px) auto 0;
+    padding:8px 14px;
+    border-left:2px solid var(--orange);
+    background:rgba(255,255,255,.03);
+    text-align:left;
+    font-size:clamp(.65rem,1.7vw,.74rem);
+    color:var(--muted);
+    opacity:0;transform:translateX(-30px);
+    line-height:1.5;
+  }
+  .source.show{animation:slideRight .5s .3s cubic-bezier(.2,1,.4,1) forwards;}
+
+  /* ===== KARTLAR ===== */
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:clamp(8px,1.5vw,14px);
+    text-align:left;
+    width:100%;
+    max-width:920px;
+  }
+  .card{
+    position:relative;
+    padding:clamp(12px,1.8vh,18px) clamp(12px,1.8vw,16px);
+    background:var(--panel);
+    border:1px solid var(--line);
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    opacity:0;transform:translateY(50px) scale(.9) rotateX(20deg);
+    overflow:hidden;
+    transition:border-color .3s,background .3s,transform .3s;
+  }
+  .card::before{
+    content:"";position:absolute;top:0;left:0;width:3px;height:100%;
+    background:var(--orange);
+    transform:scaleY(0);transform-origin:top;
+    transition:transform .4s cubic-bezier(.2,1.4,.4,1);
+    box-shadow:0 0 16px var(--orange);
+  }
+  .card::after{
+    content:"";position:absolute;
+    top:0;left:-100%;width:100%;height:100%;
+    background:linear-gradient(90deg, transparent, rgba(255,107,26,.15), transparent);
+    transition:left .6s;
+  }
+  .card.in{animation:cardSlam .55s cubic-bezier(.2,1.3,.4,1) forwards;}
+  .card.in::before{transform:scaleY(1);}
+  .card.in::after{left:100%;}
+  .card:hover{
+    border-color:rgba(255,107,26,.6);
+    background:rgba(26,26,26,.92);
+  }
+  @keyframes cardSlam{
+    0%{opacity:0;transform:translateY(50px) scale(.9) rotateX(20deg);filter:blur(10px);}
+    60%{opacity:1;transform:translateY(-4px) scale(1.02) rotateX(-2deg);filter:blur(0);}
+    100%{opacity:1;transform:translateY(0) scale(1) rotateX(0);filter:blur(0);}
+  }
+  .card .tag{
+    font-size:clamp(.58rem,1.5vw,.66rem);letter-spacing:.18em;text-transform:uppercase;
+    color:var(--orange);margin-bottom:6px;font-weight:800;
+  }
+  .card h3{font-size:clamp(.82rem,2vw,.98rem);margin-bottom:5px;font-weight:800;line-height:1.25;}
+  .card p{font-size:clamp(.7rem,1.8vw,.8rem);color:var(--muted);line-height:1.45;}
+
+  /* Görsel */
+  .card .thumb{
+    width:100%;height:clamp(50px,8vh,80px);
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+    margin-bottom:8px;
+    display:grid;place-items:center;
+    overflow:hidden;
+    position:relative;
+  }
+  .card .thumb svg{width:60%;height:70%;opacity:.85;}
+
+  /* Devre kartı animasyonu */
+  .card .thumb.circuit{
+    background:linear-gradient(135deg, rgba(255,107,26,.05), rgba(0,0,0,.3));
+  }
+  .card .thumb.circuit::before{
+    content:"";
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(255,107,26,.15) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,107,26,.15) 1px, transparent 1px);
+    background-size:10px 10px;
+    animation:circuitPulse 2s ease-in-out infinite;
+  }
+  @keyframes circuitPulse{
+    0%,100%{opacity:.3;}
+    50%{opacity:.8;}
+  }
+
+  /* Kod satırı animasyonu */
+  .card .thumb.code-bg{
+    background:rgba(0,0,0,.5);
+    font-family:monospace;
+    font-size:.5rem;
+    color:rgba(255,107,26,.6);
+    overflow:hidden;
+    position:relative;
+  }
+  .card .thumb.code-bg::before{
+    content:"{ } [ ] ( ) => const let var";
+    position:absolute;
+    top:5px;left:5px;right:5px;
+    line-height:1.4;
+    word-spacing:8px;
+    opacity:.5;
+    animation:codeScroll 8s linear infinite;
+  }
+  @keyframes codeScroll{
+    from{transform:translateY(0);}
+    to{transform:translateY(-40px);}
+  }
+
+  /* ===== BAĞLANTI ===== */
+  .open-link{
+    display:inline-block;
+    margin-top:8px;
+    font-size:clamp(.6rem,1.5vw,.68rem);
+    letter-spacing:.1em;
+    color:var(--blue);
+    text-transform:uppercase;
+    font-weight:700;
+    cursor:pointer;
+    text-decoration:none;
+    border-bottom:1px solid rgba(74,158,255,.4);
+    padding-bottom:1px;
+    transition:all .3s;
+  }
+  .open-link:hover{color:#7bb8ff;border-color:#7bb8ff;}
+
+  /* ===== KAPANIŞ ===== */
+  .outro-title{
+    font-size:clamp(1.6rem,7vw,4.4rem);
+    font-weight:900;letter-spacing:-.04em;line-height:1.05;
+    background:linear-gradient(120deg,#fff 0%,#fff 40%,var(--orange) 75%,#fff 100%);
+    background-size:220% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    opacity:0;
+  }
+  .outro-title.show{
+    animation:outroIn .8s cubic-bezier(.2,1.3,.4,1) forwards, shine 3s linear 1.5s infinite;
+  }
+  @keyframes outroIn{
+    0%{opacity:0;transform:scale(.5);filter:blur(25px);}
+    60%{opacity:1;transform:scale(1.08);filter:blur(0);}
+    100%{opacity:1;transform:scale(1);filter:blur(0);}
+  }
+  .outro-sub{
+    margin-top:clamp(10px,2vh,18px);color:var(--muted);
+    font-size:clamp(.78rem,2vw,.95rem);
+    letter-spacing:.28em;text-transform:uppercase;
+    opacity:0;
+  }
+  .outro-sub.show{animation:flashIn .7s .3s cubic-bezier(.2,1,.4,1) forwards;}
+
+  .signature{
+    margin-top:clamp(14px,2.5vh,28px);
+    padding:clamp(14px,2.2vh,22px) clamp(18px,2.5vw,26px);
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.1);
+    border-top:2px solid var(--orange);
+    max-width:520px;
+    margin-left:auto;margin-right:auto;
+    opacity:0;
+    transform:translateY(20px);
+  }
+  .signature.show{animation:slideUp .7s .5s cubic-bezier(.2,1,.4,1) forwards;}
+  .sig-name{
+    font-size:clamp(.95rem,2.6vw,1.3rem);
+    font-weight:800;
+    color:var(--orange);
+    margin-bottom:4px;
+  }
+  .sig-info{
+    font-size:clamp(.68rem,1.8vw,.78rem);
+    color:var(--muted);
+    letter-spacing:.08em;
+    margin-bottom:10px;
+  }
+  .sig-note{
+    margin-top:8px;
+    font-size:clamp(.62rem,1.7vw,.72rem);
+    color:var(--muted);
+    line-height:1.5;
+  }
+
+  /* ===== ORTA ÇİZGİ ===== */
+  .hairline{
+    position:fixed;left:50%;top:50%;
+    width:0;height:2px;
+    background:linear-gradient(90deg,transparent,var(--orange),transparent);
+    transform:translate(-50%,-50%);
+    z-index:1;pointer-events:none;
+    transition:width .8s cubic-bezier(.2,1,.4,1), opacity .4s;
+    opacity:0;
+    box-shadow:0 0 24px var(--orange);
+  }
+  .hairline.show{width:min(80vw,700px);opacity:1;}
+
+  /* ===== GEÇ BUTONU ===== */
+  #next-btn{
+    position:fixed;
+    bottom:clamp(12px,2vh,24px);
+    left:50%;
+    transform:translateX(-50%) translateY(20px);
+    z-index:98;
+    padding:clamp(8px,1.4vh,11px) clamp(22px,3vw,32px);
+    background:rgba(255,107,26,.15);
+    border:1px solid var(--orange);
+    color:var(--orange);
+    font-size:clamp(.66rem,1.7vw,.76rem);
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    font-weight:700;
+    cursor:pointer;
+    backdrop-filter:blur(10px);
+    opacity:0;
+    pointer-events:none;
+    transition:all .4s cubic-bezier(.2,1,.4,1);
+    font-family:inherit;
+  }
+  #next-btn.visible{
+    opacity:1;
+    pointer-events:auto;
+    transform:translateX(-50%) translateY(0);
+  }
+  #next-btn:hover{background:rgba(255,107,26,.3);}
+
+  /* ===== FULLSCREEN ===== */
+  #fs-btn{
+    position:fixed;top:clamp(10px,1.5vh,18px);right:clamp(10px,1.5vw,18px);z-index:99;
+    width:clamp(32px,4vw,38px);height:clamp(32px,4vw,38px);
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.15);
+    color:var(--muted);
+    display:grid;place-items:center;
+    cursor:pointer;
+    backdrop-filter:blur(10px);
+    transition:all .3s;
+  }
+  #fs-btn:hover{border-color:var(--orange);color:var(--orange);}
+  #fs-btn svg{width:16px;height:16px;}
+
+  @media (max-width:600px){
+    .cards{grid-template-columns:repeat(2,1fr);}
+    .card .thumb{height:44px;}
+    .card h3{font-size:.8rem;}
+    .card p{font-size:.7rem;}
+    .tech-box{font-size:.74rem;padding:10px 12px;}
+    .slide{padding:6px;}
+  }
+  @media (max-width:380px){
+    .cards{grid-template-columns:1fr;}
+    .card .thumb{height:38px;}
+  }
+  @media (max-height:600px){
+    .card .thumb{height:40px;}
+    .section-sub{margin-bottom:8px;}
+    .tech-box li{margin-bottom:2px;}
+  }
+</style>
+</head>
+<body>
+
+<button id="fs-btn" title="Tam ekran">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+  </svg>
+</button>
+<button id="next-btn">Geç →</button>
+
+<div class="pulse-bg"></div>
+<div class="conic"></div>
+<div class="bg-blur"></div>
+<div class="grid"></div>
+<div class="scan"></div>
+<div class="lines"></div>
+<div class="grain"></div>
+<div class="vignette"></div>
+<div class="hairline" id="hairline"></div>
+
+<div class="stage">
+
+  <section class="slide active" id="slide-1">
+    <div class="intro-line">
+      <span class="intro-word small" id="w1">ben</span>
+      <span class="intro-word big" id="w2">Buğrahan<span class="intro-cursor"></span></span>
+    </div>
+    <div class="intro-sub" id="w3">9/A · 212 · kod yazan genç</div>
+  </section>
+
+  <section class="slide" id="slide-2">
+    <h2 class="section-title" id="t2">Ben <span>Buğrahan Değirmenci</span></h2>
+    <p class="section-sub" id="s2">9/A sınıfı, 212 numara. Kod yazmayı, sistemleri kurcalamayı ve öğrendiğim şeyleri paylaşmayı seviyorum.</p>
+    <div class="tech-box" id="tech2">
+      <strong>Neler yapıyorum?</strong>
+      <ul>
+        <li><strong>Luau</strong> — Oyun mantığı, betik düzenleme ve inceleme.</li>
+        <li><strong>Python</strong> — Veri işleme, otomasyon, küçük yapay zeka denemeleri.</li>
+        <li><strong>C++ ve Rust</strong> — Gömülü sistemler ve performans gerektiren işler.</li>
+        <li><strong>Go</strong> — Hızlı ve eşzamanlı servisler.</li>
+        <li><strong>Modül & çip kodlama</strong> — ESP32, Arduino, STM32 gibi kartlara kod yazma.</li>
+        <li><strong>Yapay zeka</strong> — Model mantığı, prompt mühendisliği, API entegrasyonu.</li>
+        <li><strong>Web</strong> — HTML, CSS, JS; Cloudflare Workers ile yayınlama.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" id="slide-3">
+    <h2 class="section-title" id="t3">Yapabildiklerim <span>tek tek</span></h2>
+    <p class="section-sub" id="s3">Öğrendiğim şeyleri küçük projelere dönüştürüyorum.</p>
+    <div class="cards" id="cards-1">
+      <div class="card">
+        <div class="thumb code-bg"></div>
+        <div class="tag">01 · Luau</div>
+        <h3>Betik yazma & düzenleme</h3>
+        <p>Oyun mantığı, envanter sistemi, arayüz betikleri.</p>
+      </div>
+      <div class="card">
+        <div class="thumb code-bg"></div>
+        <div class="tag">02 · Python</div>
+        <h3>Kod inceleme & yazma</h3>
+        <p>Veri işleme, otomasyon, API bağlantıları.</p>
+      </div>
+      <div class="card">
+        <div class="thumb code-bg"></div>
+        <div class="tag">03 · C++ / Rust</div>
+        <h3>Performans kodu</h3>
+        <p>Gömülü sistemler, hız gerektiren işler.</p>
+      </div>
+      <div class="card">
+        <div class="thumb code-bg"></div>
+        <div class="tag">04 · Go</div>
+        <h3>Hızlı servisler</h3>
+        <p>Eşzamanlı işler, ağ servisleri, CLI araçları.</p>
+      </div>
+      <div class="card">
+        <div class="thumb circuit">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#ff6b1a" stroke-width="1.8">
+            <rect x="30" y="30" width="40" height="40" rx="2"/>
+            <path d="M20 40 L30 40 M20 50 L30 50 M20 60 L30 60"/>
+            <path d="M70 40 L80 40 M70 50 L80 50 M70 60 L80 60"/>
+            <path d="M40 20 L40 30 M50 20 L50 30 M60 20 L60 30"/>
+            <path d="M40 70 L40 80 M50 70 L50 80 M60 70 L60 80"/>
+            <circle cx="50" cy="50" r="6" fill="#ff6b1a"/>
+          </svg>
+        </div>
+        <div class="tag">05 · Modül & Çip</div>
+        <h3>Gömülü kodlama</h3>
+        <p>ESP32, Arduino, STM32 için sürücü ve uygulama kodu.</p>
+      </div>
+      <div class="card">
+        <div class="thumb">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#ff6b1a" stroke-width="2">
+            <circle cx="50" cy="40" r="15"/>
+            <path d="M35 65 Q50 55 65 65"/>
+            <circle cx="45" cy="38" r="2" fill="#ff6b1a"/>
+            <circle cx="55" cy="38" r="2" fill="#ff6b1a"/>
+          </svg>
+        </div>
+        <div class="tag">06 · Yapay Zeka</div>
+        <h3>AI teknolojileri</h3>
+        <p>Model mantığı, prompt, API entegrasyonu.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="slide-4">
+    <h2 class="section-title" id="t4">Yaptığım <span>projeler</span></h2>
+    <p class="section-sub" id="s4">Öğrendiklerimi gerçek projelere dönüştürüyorum.</p>
+    <div class="cards" id="cards-2" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));max-width:720px;">
+      <div class="card">
+        <div class="thumb">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#ff6b1a" stroke-width="2">
+            <circle cx="50" cy="40" r="15"/>
+            <path d="M35 65 Q50 55 65 65"/>
+            <circle cx="45" cy="38" r="2" fill="#ff6b1a"/>
+            <circle cx="55" cy="38" r="2" fill="#ff6b1a"/>
+            <path d="M42 45 Q50 50 58 45"/>
+          </svg>
+        </div>
+        <div class="tag">Proje · AI</div>
+        <h3>BDAI — Yapay Zeka</h3>
+        <p>Cloudflare Workers üzerinde çalışan basit bir yapay zeka projesi.</p>
+        <a class="open-link" href="https://bdai.quitsbequits3.workers.dev" target="_blank" rel="noopener">Bağlantıyı aç</a>
+      </div>
+      <div class="card">
+        <div class="thumb">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#ff6b1a" stroke-width="2">
+            <rect x="20" y="40" width="60" height="35" rx="3"/>
+            <path d="M30 40 L30 30 L70 30 L70 40"/>
+            <rect x="42" y="52" width="16" height="10" fill="#ff6b1a"/>
+          </svg>
+        </div>
+        <div class="tag">Proje · Java</div>
+        <h3>Minecraft Launcher</h3>
+        <p>Minecraft başlatıcı projesi. GitHub üzerinde açık kaynak.</p>
+        <a class="open-link" href="https://github.com/bugrahandegirmenci983-ctrl/Minecraft-Launcher-bugrahan" target="_blank" rel="noopener">Bağlantıyı aç</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="slide-5">
+    <h2 class="section-title" id="t5">Bana <span>ilham verenler</span></h2>
+    <p class="section-sub" id="s5">Genç yaşta iş yapan insanlar var. İşte beni motive eden birkaçı.</p>
+    <div class="cards" id="cards-3">
+      <div class="card">
+        <div class="thumb">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#ff6b1a" stroke-width="2">
+            <circle cx="50" cy="50" r="30"/>
+            <path d="M50 20 L50 80 M20 50 L80 50"/>
+            <circle cx="50" cy="50" r="8" fill="#ff6b1a"/>
+          </svg>
+        </div>
+        <div class="tag">Gitanjali Rao · 11</div>
+        <h3>Sudaki kurşun ölçümü</h3>
+        <p>Karbon nanotüp sensörüyle suyu test eden cihaz.</p>
+        <a class="open-link" href="https://en.wikipedia.org/wiki/Gitanjali_Rao" target="_blank" rel="noopener">Bağlantıyı aç</a>
+      </div>
+      <div class="card">
+        <div class="thumb">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#ff6b1a" stroke-width="2">
+            <rect x="25" y="30" width="50" height="40" rx="4"/>
+            <circle cx="50" cy="50" r="10"/>
+            <path d="M35 30 L35 22 M65 30 L65 22"/>
+          </svg>
+        </div>
+        <div class="tag">Rishab Jain · 13</div>
+        <h3>Pankreas kanseri tespiti</h3>
+        <p>Yapay zeka ile erken teşhis modeli.</p>
+        <a class="open-link" href="https://en.wikipedia.org/wiki/Rishab_Jain" target="_blank" rel="noopener">Bağlantıyı aç</a>
+      </div>
+      <div class="card">
+        <div class="thumb">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#ff6b1a" stroke-width="2">
+            <path d="M30 70 Q30 40 50 40 Q70 40 70 70"/>
+            <circle cx="50" cy="35" r="10"/>
+            <path d="M40 70 L40 85 M60 70 L60 85"/>
+          </svg>
+        </div>
+        <div class="tag">Emma Yang · 12</div>
+        <h3>Alzheimer için Timeless</h3>
+        <p>Yüz tanıma ile hastalara yardımcı uygulama.</p>
+        <a class="open-link" href="https://en.wikipedia.org/wiki/Emma_Yang" target="_blank" rel="noopener">Bağlantıyı aç</a>
+      </div>
+      <div class="card">
+        <div class="thumb circuit">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#ff6b1a" stroke-width="1.8">
+            <path d="M30 40 L50 25 L70 40 L70 70 L30 70 Z"/>
+            <circle cx="50" cy="52" r="6" fill="#ff6b1a"/>
+            <path d="M50 46 L50 30 M50 58 L50 70"/>
+          </svg>
+        </div>
+        <div class="tag">Savaş Alanı · 16-17</div>
+        <h3>Drone yazılımı</h3>
+        <p>18 yaş altı gençlerin savaş alanında kullandığı yazılım projeleri.</p>
+        <a class="open-link" href="https://en.wikipedia.org/wiki/Unmanned_aerial_vehicle" target="_blank" rel="noopener">Bağlantıyı aç</a>
+      </div>
+      <div class="card">
+        <div class="thumb">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#ff6b1a" stroke-width="2">
+            <rect x="30" y="40" width="40" height="30" rx="2"/>
+            <path d="M30 40 L50 25 L70 40"/>
+            <circle cx="50" cy="55" r="5" fill="#ff6b1a"/>
+          </svg>
+        </div>
+        <div class="tag">Boyan Slat · 18</div>
+        <h3>The Ocean Cleanup</h3>
+        <p>Okyanuslardaki plastiği temizleyen sistemler.</p>
+        <a class="open-link" href="https://theoceancleanup.com" target="_blank" rel="noopener">Bağlantıyı aç</a>
+      </div>
+      <div class="card">
+        <div class="thumb">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#ff6b1a" stroke-width="2">
+            <circle cx="50" cy="50" r="25"/>
+            <path d="M40 50 L45 55 L60 40"/>
+          </svg>
+        </div>
+        <div class="tag">Anvitha Vijay · 9</div>
+        <h3>Çocuklar için uygulamalar</h3>
+        <p>Eğitim uygulamaları geliştiren genç geliştirici.</p>
+        <a class="open-link" href="https://en.wikipedia.org/wiki/Anvitha_Vijay" target="_blank" rel="noopener">Bağlantıyı aç</a>
+      </div>
+      <div class="card">
+        <div class="thumb">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#ff6b1a" stroke-width="2">
+            <path d="M25 60 L25 40 L75 40 L75 60"/>
+            <path d="M35 40 L35 25 L65 25 L65 40"/>
+            <circle cx="50" cy="50" r="5" fill="#ff6b1a"/>
+          </svg>
+        </div>
+        <div class="tag">Jack Andraka · 15</div>
+        <h3>Pankreas kanseri testi</h3>
+        <p>Ucuz erken teşhis testi geliştirdi.</p>
+        <a class="open-link" href="https://en.wikipedia.org/wiki/Jack_Andraka" target="_blank" rel="noopener">Bağlantıyı aç</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="slide-6">
+    <h2 class="section-title" id="t6">Teknoloji <span>gençlerin işi</span></h2>
+    <p class="section-sub" id="s6">Yaş sadece bir sayı. Önemli olan merak ve denemekten korkmamak.</p>
+    <div class="tech-box" id="tech6">
+      <strong>Neden gençler?</strong>
+      <ul>
+        <li><strong>Hızlı öğreniriz.</strong> Yeni bir dil, araç veya kavramı kısa sürede kavrarız.</li>
+        <li><strong>Deneriz.</strong> "Bu yapılamaz" denileni denemekten korkmayız. Hata, öğrenme yoludur.</li>
+        <li><strong>Zamanımız var.</strong> Bir projeye haftalarca odaklanabiliriz.</li>
+        <li><strong>Topluluk güçlü.</strong> GitHub, Discord, forumlar — her yerde yardım edecek insanlar var.</li>
+        <li><strong>Kalıplarımız yok.</strong> "Böyle yapılır" diye dayatılan yöntemlere bağlı değiliz.</li>
+      </ul>
+    </div>
+    <div class="source" id="src6">
+      Kaynak: Genç geliştirici toplulukları, hackathon sonuçları ve genç girişimci başarı hikayeleri.
+    </div>
+  </section>
+
+  <section class="slide" id="slide-7">
+    <h2 class="section-title" id="t7">Gelecek <span>planlarım</span></h2>
+    <p class="section-sub" id="s7">Daha öğrenecek çok şey var.</p>
+    <div class="cards" id="cards-4">
+      <div class="card">
+        <div class="thumb">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#ff6b1a" stroke-width="2">
+            <circle cx="50" cy="50" r="25"/>
+            <path d="M50 25 L50 50 L65 60"/>
+          </svg>
+        </div>
+        <div class="tag">Kısa vade</div>
+        <h3>Daha çok proje</h3>
+        <p>BDAI'yi geliştirmek, yeni AI projeleri eklemek.</p>
+      </div>
+      <div class="card">
+        <div class="thumb circuit">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#ff6b1a" stroke-width="1.8">
+            <rect x="25" y="30" width="50" height="40" rx="2"/>
+            <path d="M15 40 L25 40 M15 50 L25 50 M15 60 L25 60"/>
+            <path d="M75 40 L85 40 M75 50 L85 50 M75 60 L85 60"/>
+            <circle cx="50" cy="50" r="5" fill="#ff6b1a"/>
+          </svg>
+        </div>
+        <div class="tag">Orta vade</div>
+        <h3>Daha derin AI</h3>
+        <p>Modelleri kendi başıma eğitmek, yerel sistemler kurmak.</p>
+      </div>
+      <div class="card">
+        <div class="thumb">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#ff6b1a" stroke-width="2">
+            <circle cx="50" cy="50" r="20"/>
+            <path d="M50 30 L50 15 M50 70 L50 85 M30 50 L15 50 M70 50 L85 50"/>
+          </svg>
+        </div>
+        <div class="tag">Uzun vade</div>
+        <h3>Kendi ürünüm</h3>
+        <p>İnsanların gerçekten kullandığı bir yazılım ortaya çıkarmak.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="slide-8">
+    <h1 class="outro-title" id="o1">Öğren.<br>Üret.<br>Paylaş.</h1>
+    <p class="outro-sub" id="o2">Buğrahan Değirmenci · 9/A · 212</p>
+    <div class="signature" id="sig">
+      <div class="sig-name">Buğrahan Değirmenci</div>
+      <div class="sig-info">9/A · 212 · Bu sunumun hazırlayıcısı</div>
+      <a class="open-link" href="https://bdai.quitsbequits3.workers.dev" target="_blank" rel="noopener">Bağlantıyı aç</a>
+      <div class="sig-note">Yaptığım son proje: basit bir yapay zeka uygulaması.</div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const hairline = document.getElementById('hairline');
+  const nextBtn = document.getElementById('next-btn');
+  let current = 0;
+  let timers = [];
+
+  const clearTimers = () => { timers.forEach(t => clearTimeout(t)); timers = []; };
+  const after = (ms, fn) => { const t = setTimeout(fn, ms); timers.push(t); return t; };
+  function reset(el){ if(!el) return; el.classList.remove('show','in'); }
+  function resetAll(ids){ ids.forEach(id => reset(document.getElementById(id))); }
+
+  function goTo(index){
+    if(index < 0 || index >= slides.length) return;
+    slides[current].classList.remove('active');
+    current = index;
+    slides[current].classList.add('active');
+    clearTimers();
+    nextBtn.classList.remove('visible');
+    runSlide(current);
+  }
+
+  function showNextBtn(){ nextBtn.classList.add('visible'); }
+
+  nextBtn.addEventListener('click', (e) => { e.stopPropagation(); goTo(current+1); });
+
+  function runSlide(index){
+    const slide = slides[index];
+
+    if(slide.id === 'slide-1'){
+      const w1 = document.getElementById('w1');
+      const w2 = document.getElementById('w2');
+      const w3 = document.getElementById('w3');
+      [w1,w2,w3].forEach(reset);
+      hairline.classList.remove('show');
+      after(150, () => hairline.classList.add('show'));
+      after(300, () => w1.classList.add('show'));
+      after(750, () => w2.classList.add('show'));
+      after(1700, () => w3.classList.add('show'));
+      after(2000, () => hairline.classList.remove('show'));
+      after(4000, showNextBtn);
+    }
+    else if(slide.id === 'slide-2'){
+      resetAll(['t2','s2','tech2']);
+      after(150, () => document.getElementById('t2').classList.add('show'));
+      after(550, () => document.getElementById('s2').classList.add('show'));
+      after(1100, () => document.getElementById('tech2').classList.add('show'));
+      after(1500, showNextBtn);
+    }
+    else if(slide.id === 'slide-3'){
+      resetAll(['t3','s3']);
+      after(120, () => document.getElementById('t3').classList.add('show'));
+      after(500, () => document.getElementById('s3').classList.add('show'));
+      animateCards('cards-1', 340, () => after(400, showNextBtn));
+    }
+    else if(slide.id === 'slide-4'){
+      resetAll(['t4','s4']);
+      after(120, () => document.getElementById('t4').classList.add('show'));
+      after(500, () => document.getElementById('s4').classList.add('show'));
+      animateCards('cards-2', 420, () => after(400, showNextBtn));
+    }
+    else if(slide.id === 'slide-5'){
+      resetAll(['t5','s5']);
+      after(120, () => document.getElementById('t5').classList.add('show'));
+      after(500, () => document.getElementById('s5').classList.add('show'));
+      animateCards('cards-3', 280, () => after(600, showNextBtn));
+    }
+    else if(slide.id === 'slide-6'){
+      resetAll(['t6','s6','tech6','src6']);
+      after(120, () => document.getElementById('t6').classList.add('show'));
+      after(500, () => document.getElementById('s6').classList.add('show'));
+      after(1000, () => document.getElementById('tech6').classList.add('show'));
+      after(1800, () => document.getElementById('src6').classList.add('show'));
+      after(2100, showNextBtn);
+    }
+    else if(slide.id === 'slide-7'){
+      resetAll(['t7','s7']);
+      after(120, () => document.getElementById('t7').classList.add('show'));
+      after(500, () => document.getElementById('s7').classList.add('show'));
+      animateCards('cards-4', 400, () => after(400, showNextBtn));
+    }
+    else if(slide.id === 'slide-8'){
+      resetAll(['o1','o2','sig']);
+      after(200, () => document.getElementById('o1').classList.add('show'));
+      after(1500, () => document.getElementById('o2').classList.add('show'));
+      after(1900, () => document.getElementById('sig').classList.add('show'));
+    }
+  }
+
+  function animateCards(containerId, step, done){
+    const cards = Array.from(document.querySelectorAll('#'+containerId+' .card'));
+    cards.forEach(c => c.classList.remove('in'));
+    cards.forEach((c, i) => {
+      after(180 + i*step, () => c.classList.add('in'));
+    });
+    after(180 + cards.length*step + 300, done);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'ArrowRight' || e.key === ' '){ e.preventDefault(); goTo(current+1); }
+    if(e.key === 'ArrowLeft'){ e.preventDefault(); goTo(current-1); }
+    if(e.key === 'f' || e.key === 'F'){ toggleFullscreen(); }
+  });
+
+  document.addEventListener('click', (e) => {
+    if(e.target.closest('.card')) return;
+    if(e.target.closest('a')) return;
+    if(e.target.closest('#fs-btn')) return;
+    if(e.target.closest('#next-btn')) return;
+    if(!nextBtn.classList.contains('visible')) return;
+    goTo(current+1);
+  });
+
+  function toggleFullscreen(){
+    if(!document.fullscreenElement){
+      document.documentElement.requestFullscreen().catch(()=>{});
+    } else {
+      document.exitFullscreen();
+    }
+  }
+  document.getElementById('fs-btn').addEventListener('click', toggleFullscreen);
+
+  window.addEventListener('load', () => runSlide(0));
+</script>
+</body>
+</html>
